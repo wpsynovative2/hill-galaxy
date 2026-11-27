@@ -7,6 +7,10 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   partialPrefetching: true,
+  images: {
+    // Required from Next.js 16: the only qualities next/image may serve.
+    qualities: [75, 85],
+  },
   turbopack: {
     rules: {
       "*.css": {

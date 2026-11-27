@@ -1,26 +1,346 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ------------------------------------------------------------------ */
+/* Palette: Midnight Galaxy                                            */
+/* Swap these values to re-skin the whole site.                        */
+/* ------------------------------------------------------------------ */
+@theme {
+  --color-midnight-950: #060914;
+  --color-midnight-900: #0b1022;
+  --color-midnight-850: #0f152b;
+  --color-midnight-800: #141b35;
+  --color-midnight-700: #1e2747;
+  --color-midnight-600: #2b365c;
+  --color-midnight-500: #48537c;
+  --color-midnight-400: #7a84a8;
+
+  --color-champagne-50: #fbf6ec;
+  --color-champagne-100: #f5ead6;
+  --color-champagne-200: #ecdabb;
+  --color-champagne-300: #e1c89d;
+  --color-champagne-400: #d6b98a;
+  --color-champagne-500: #c4a271;
+  --color-champagne-600: #a48358;
+  --color-champagne-700: #7d6242;
+  --color-champagne-800: #56432d;
+
+  --color-amber: #f0b85a;
+  --color-ivory: #f5f1e8;
+  --color-parchment: #ebe4d4;
+
+  --ease-silk: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-glide: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-bodoni), "Didot", "Bodoni 72", Georgia, serif;
+  --font-sans: var(--font-jost), "Futura", "Helvetica Neue", Arial, sans-serif;
+
+  /* Tone colours follow the nearest [data-tone] ancestor. */
+  --color-tone-bg: var(--tone-bg);
+  --color-tone-fg: var(--tone-fg);
+  --color-tone-muted: var(--tone-muted);
+  --color-tone-accent: var(--tone-accent);
+  --color-tone-line: var(--tone-line);
+  --color-tone-panel: var(--tone-panel);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@custom-variant short (@media (max-height: 34rem));
+
+:root {
+  --gutter: clamp(1.25rem, 4.2vw, 4.5rem);
+  --header-h: clamp(4rem, 9vh, 6rem);
+  color-scheme: dark;
+}
+
+:root,
+[data-tone="dark"] {
+  --tone-bg: var(--color-midnight-900);
+  --tone-fg: var(--color-ivory);
+  --tone-muted: color-mix(in oklab, var(--color-ivory) 70%, transparent);
+  --tone-accent: var(--color-champagne-400);
+  --tone-line: color-mix(in oklab, var(--color-champagne-400) 32%, transparent);
+  --tone-panel: color-mix(in oklab, var(--color-midnight-950) 66%, transparent);
+}
+
+[data-tone="light"] {
+  --tone-bg: var(--color-ivory);
+  --tone-fg: var(--color-midnight-900);
+  --tone-muted: color-mix(in oklab, var(--color-midnight-700) 80%, transparent);
+  --tone-accent: var(--color-champagne-700);
+  --tone-line: color-mix(in oklab, var(--color-midnight-700) 22%, transparent);
+  --tone-panel: color-mix(in oklab, var(--color-champagne-50) 82%, transparent);
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+@layer base {
+  html {
+    background: var(--color-midnight-900);
+  }
+
+  body {
+    min-height: 100dvh;
+    background: var(--tone-bg);
+    color: var(--tone-fg);
+    font-family: var(--font-sans);
+    font-weight: 350;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: var(--color-champagne-400);
+    color: var(--color-midnight-950);
+  }
+
+  :focus-visible {
+    outline: 1.5px solid var(--tone-accent);
+    outline-offset: 3px;
+  }
+
+  button {
+    cursor: pointer;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ------------------------------------------------------------------ */
+/* Components                                                          */
+/* ------------------------------------------------------------------ */
+@layer components {
+  /* Large uppercase display set in Bodoni Moda at its high-contrast size. */
+  .display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    line-height: 0.95;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    min-height: 3rem;
+    padding-inline: 1.6rem;
+    border: 1px solid var(--tone-line);
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--tone-fg);
+    transition:
+      background-color 300ms var(--ease-silk),
+      border-color 300ms var(--ease-silk),
+      color 300ms var(--ease-silk);
+  }
+  .btn:hover {
+    border-color: var(--tone-accent);
+    background: color-mix(in oklab, var(--tone-accent) 12%, transparent);
+  }
+  .btn-solid {
+    border-color: var(--color-champagne-400);
+    background: var(--color-champagne-400);
+    color: var(--color-midnight-950);
+  }
+  .btn-solid:hover {
+    border-color: var(--color-champagne-300);
+    background: var(--color-champagne-300);
+  }
+
+  .icon-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--tone-line);
+    border-radius: 999px;
+    color: var(--tone-fg);
+    transition:
+      background-color 300ms var(--ease-silk),
+      border-color 300ms var(--ease-silk);
+  }
+  .icon-btn:hover {
+    border-color: var(--tone-accent);
+    background: color-mix(in oklab, var(--tone-accent) 12%, transparent);
+  }
+  .icon-btn:disabled {
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  /* Segmented control: a pill holding mutually exclusive options. */
+  .segmented {
+    display: inline-flex;
+    padding: 0.25rem;
+    gap: 0.25rem;
+    border: 1px solid var(--tone-line);
+    border-radius: 999px;
+    background: var(--tone-panel);
+    backdrop-filter: blur(14px);
+  }
+  .segmented > button {
+    min-height: 2.25rem;
+    padding-inline: 1.1rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--tone-muted);
+    transition:
+      background-color 300ms var(--ease-silk),
+      color 300ms var(--ease-silk);
+  }
+  .segmented > button:hover {
+    color: var(--tone-fg);
+  }
+  .segmented > button[aria-pressed="true"],
+  .segmented > button[aria-selected="true"] {
+    background: var(--color-champagne-400);
+    color: var(--color-midnight-950);
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Credit line on renders, as required for marketing imagery. */
+  .credit {
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: color-mix(in oklab, var(--color-ivory) 72%, transparent);
+    text-shadow: 0 1px 6px rgb(0 0 0 / 0.5);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Motion                                                              */
+/* ------------------------------------------------------------------ */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.1rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes draw-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes cue {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+/* Staggered entrance. Set --i on each element for its place in the order. */
+.rise {
+  animation: rise 1000ms var(--ease-silk) both;
+  animation-delay: calc(var(--delay, 250ms) + var(--i, 0) * 110ms);
+}
+
+.settle {
+  animation: settle 2600ms var(--ease-silk) both;
+}
+
+.draw-x {
+  animation: draw-x 1100ms var(--ease-glide) both;
+  animation-delay: calc(var(--delay, 250ms) + var(--i, 0) * 110ms);
+}
+
+/* Page transitions (React <ViewTransition> + View Transitions API). */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(.page-out) {
+  animation: 280ms var(--ease-silk) both vt-fade-out;
+}
+
+::view-transition-new(.page-in) {
+  animation: 620ms var(--ease-silk) 140ms both vt-fade-in;
+}
+
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
 }
