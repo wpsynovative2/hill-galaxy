@@ -1,151 +1,187 @@
-import type { StaticImageData } from "next/image";
+import type { SceneName } from "@/lib/scene";
+import podiumPlan from "@/assets/plans/podium-parking.webp";
+import amenitiesPlan from "@/assets/plans/recreational-floor.webp";
+import typicalPlan from "@/assets/plans/typical-floors.webp";
+import gymnasium from "@/assets/amenities/gymnasium.webp";
+import walkthroughPoster from "@/assets/film/walkthrough.webp";
+import dronePoster from "@/assets/film/drone.webp";
+import shortFilmPoster from "@/assets/film/short-film.webp";
+import brochureCover from "@/assets/brochure/page-1.webp";
 import { renders } from "./renders";
-import { amenities } from "./project";
 
 export const site = {
   name: "Hill Galaxy",
   fullName: "Hill Galaxy Phase II",
+  label: "Hill Galaxy Phase II, Mira Road East",
   tagline: "Where the world revolves around you",
-  locality: "Mira Road (E)",
+  locality: "Mira Road East",
+  footerPlace: "Mira Road East · Thane",
+  developer: "RR Builders",
   description:
-    "Hill Galaxy Phase II by RR Builders: a 26-storey tower of 1 BHK and 2 BHK homes near J.P. North, Mira Road (E). MahaRERA P51700080892.",
+    "Hill Galaxy Phase II by RR Builders: a 26-storey tower of 1 BHK and 2 BHK homes near J.P. North, Mira Road East. MahaRERA P51700080892.",
   disclaimer:
-    "Plans, layouts, specifications, amenities, images and other details on this site are indicative and for representational purposes only. The developer may change any of them during construction, in line with applicable laws, rules and regulations. Nothing here constitutes an offer or a contract. All homes are governed by the terms of the agreement for sale between the allottee and the developer.",
-};
-
-/** Logos are stored as alpha masks and painted in the current text colour. */
-export const logos = {
-  hillGalaxy: { src: "/brand/hill-galaxy-logo.png", width: 945, height: 517, label: "Hill Galaxy Phase 2" },
-  rrBuilders: { src: "/brand/rr-builders-logo.png", width: 1046, height: 238, label: "Project by RR Builders" },
-  skyler: {
-    src: "/brand/skyler-logo.png",
-    width: 1008,
-    height: 251,
-    label: "Strategic partner: Skyler Real Estate Advisory",
-  },
+    "The images, layouts, and other details in this presentation are indicative and for representational purposes only. The developer reserves the right to make changes or improvements as required. Actual project features may differ from those depicted. This presentation does not constitute an offer or contract.",
+  /** The agency credit in the bottom-left corner. */
+  credit: "Synovative",
 };
 
 export type Tone = "dark" | "light";
+
+export type RouteSub = {
+  id: string;
+  label: string;
+  short: string;
+  hint: string;
+  path: string;
+  preview: string;
+  previewNote?: string;
+};
 
 export type SiteRoute = {
   id: string;
   path: string;
   label: string;
   hint: string;
-  tone: Tone;
-  preview: { src: StaticImageData; alt: string };
+  scene: SceneName;
+  tone?: Tone;
+  preview: string;
+  previewNote?: string;
+  /** Show the preview as a logo on a plain field rather than a photograph. */
+  previewLogo?: boolean;
+  /** Leave out of the numbered menu. */
+  menu?: false;
+  subs?: RouteSub[];
 };
 
+const IMPRESSION = "Architect’s impression";
+
+export const layoutViews = [
+  { id: "podium", label: "Podium Parking Layout", short: "Podium", hint: "Parking levels 1 and 2", preview: podiumPlan.src },
+  { id: "amenities", label: "Amenities Floor Layout", short: "Amenities floor", hint: "Layout, level 3", preview: amenitiesPlan.src },
+] as const;
+
+export const filmViews = [
+  { id: "walkthrough", label: "Walkthrough", short: "Walkthrough", hint: "A walk through Hill Galaxy", preview: walkthroughPoster.src },
+  { id: "drone", label: "Drone View", short: "Drone", hint: "The site from the air", preview: dronePoster.src },
+  { id: "short-film", label: "Short Film", short: "Short film", hint: "Hill Galaxy in a minute", preview: shortFilmPoster.src },
+] as const;
+
 export const routes: SiteRoute[] = [
+  { id: "home", path: "/", label: "Home", hint: "Return to Hill Galaxy", scene: "home", preview: renders.eveningSignage.src.src, menu: false },
   {
-    id: "home",
-    path: "/",
-    label: "Home",
-    hint: "Return to the start",
-    tone: "dark",
-    preview: renders.eveningSignage,
+    id: "about",
+    path: "/about-us",
+    label: "About Us",
+    hint: "RR Builders, building homes in Mira Road",
+    scene: "plum",
+    preview: "/brand/rr-builders-logo.png",
+    previewLogo: true,
   },
   {
     id: "vision",
-    path: "/the-vision",
-    label: "The Vision",
-    hint: "Hill Galaxy Phase II in six chapters",
-    tone: "dark",
-    preview: renders.eveningGolden,
+    path: "/galaxy-life",
+    label: "Galaxy Life",
+    hint: "The vision",
+    scene: "arrival",
+    preview: renders.eveningGolden.src.src,
+    previewNote: IMPRESSION,
   },
   {
     id: "tower",
     path: "/tower",
     label: "The Tower",
-    hint: "Turn it through 360°, by day or evening",
-    tone: "dark",
-    preview: renders.dayFront,
+    hint: "Architecture in the round",
+    scene: "tower",
+    preview: renders.eveningWest.src.src,
+    previewNote: IMPRESSION,
   },
   {
     id: "residences",
     path: "/residences",
     label: "Residences",
-    hint: "Every floor plan, from the podium to the 26th",
+    hint: "Find your residence",
+    scene: "residences",
+    preview: renders.eveningAerial.src.src,
+    previewNote: IMPRESSION,
+  },
+  {
+    id: "layouts",
+    path: "/layouts",
+    label: "Layouts",
+    hint: "Podium and amenities floor",
+    scene: "brochure",
     tone: "light",
-    preview: renders.eveningStreet,
+    preview: podiumPlan.src,
+    subs: layoutViews.map((v) => ({ ...v, path: `/layouts?view=${v.id}` })),
+  },
+  {
+    id: "floor-plans",
+    path: "/floor-plans",
+    label: "Floor Plans",
+    hint: "Every home, floor by floor",
+    scene: "cream",
+    tone: "light",
+    preview: typicalPlan.src,
   },
   {
     id: "specifications",
     path: "/specifications",
     label: "Specifications",
-    hint: "The building at a glance",
-    tone: "dark",
-    preview: renders.dayCorner,
+    hint: "Crafted in detail",
+    scene: "plum",
+    preview: renders.dayCorner.src.src,
+    previewNote: IMPRESSION,
   },
-  {
-    id: "amenities",
-    path: "/amenities",
-    label: "Amenities",
-    hint: "A whole floor of life beyond home",
-    tone: "dark",
-    preview: { src: amenities[0].image, alt: amenities[0].name },
-  },
+  { id: "amenities", path: "/amenities", label: "Amenities", hint: "Life beyond home", scene: "amenities", preview: gymnasium.src },
+  { id: "views", path: "/views", label: "Views", hint: "The city from above", scene: "views", preview: renders.dayEast.src.src },
   {
     id: "location",
     path: "/location",
     label: "Location",
-    hint: "Near J.P. North, Mira Road (E)",
+    hint: "The city at your command",
+    scene: "cream",
     tone: "light",
-    preview: renders.eveningAerial,
+    preview: renders.dayFront.src.src,
   },
   {
     id: "gallery",
     path: "/gallery",
     label: "Gallery",
-    hint: "The tower and its amenities",
-    tone: "dark",
-    preview: renders.eveningWest,
+    hint: "Curated visions of Hill Galaxy",
+    scene: "gallery",
+    preview: renders.dayWest.src.src,
+    previewNote: IMPRESSION,
   },
   {
-    id: "film",
-    path: "/film",
-    label: "Film",
-    hint: "Walkthrough, drone view and short film",
-    tone: "dark",
-    preview: renders.dayEast,
+    id: "films",
+    path: "/films",
+    label: "Films",
+    hint: "Hill Galaxy on film",
+    scene: "views",
+    preview: walkthroughPoster.src,
+    subs: filmViews.map((v) => ({ ...v, path: `/films?view=${v.id}` })),
   },
   {
     id: "e-brochure",
     path: "/e-brochure",
-    label: "E-Brochure",
-    hint: "Read it page by page, or download the PDF",
+    label: "E Brochure",
+    hint: "Hill Galaxy, page by page",
+    scene: "brochure",
     tone: "light",
-    preview: renders.eveningSignage,
-  },
-  {
-    id: "about",
-    path: "/about-us",
-    label: "About Us",
-    hint: "RR Builders and the people behind the project",
-    tone: "dark",
-    preview: renders.dayWest,
+    preview: brochureCover.src,
   },
 ];
 
-/** Pages listed in the menu, in tour order. */
-export const menuRoutes = routes.filter((r) => r.id !== "home");
-
-export function routeById(id: string): SiteRoute {
-  const route = routes.find((r) => r.id === id);
-  if (!route) throw new Error(`Unknown route id "${id}"`);
-  return route;
-}
-
-export function routeForPath(pathname: string): SiteRoute | undefined {
-  return routes.find((r) => r.path === pathname);
-}
-
-/** 1-based position in the menu, or 0 for pages outside it. */
-export function menuNumber(id: string): number {
-  return menuRoutes.findIndex((r) => r.id === id) + 1;
-}
+/** The numbered sections, in menu order. */
+export const menuRoutes = routes.filter((r) => r.menu !== false);
 
 export const pad2 = (n: number) => String(n).padStart(2, "0");
+export const menuIndex = (id: string) => menuRoutes.findIndex((r) => r.id === id);
 
-/** "9892970134" → "98929 70134" */
-export const formatPhone = (n: string) => `${n.slice(0, 5)} ${n.slice(5)}`;
+/** The route a pathname belongs to; unknown paths fall back to home. */
+export const routeForPath = (pathname: string) =>
+  routes.find((r) => r.path !== "/" && (pathname === r.path || pathname.startsWith(r.path + "/"))) ?? routes[0];
+
+/** Paths the site serves; anything else goes home. */
+export const knownPath = (pathname: string) =>
+  pathname === "/" || routes.some((r) => r.path !== "/" && (pathname === r.path || pathname.startsWith(r.path + "/")));

@@ -1,17 +1,8 @@
 import type { Metadata } from "next";
-import { GalleryViewer } from "@/components/gallery/gallery-viewer";
-import { Page } from "@/components/ui/page";
-import { gallery, galleryFilters } from "@/content/gallery";
 
-export const metadata: Metadata = {
-  title: "Gallery",
-  description: "Hill Galaxy Phase II by day and evening, and the amenities floor.",
-};
+export const metadata: Metadata = { title: "Gallery", description: "Curated visions of Hill Galaxy" };
 
-export default function GalleryPage() {
-  return (
-    <Page tone="dark" immersive>
-      <GalleryViewer items={gallery} filters={galleryFilters} />
-    </Page>
-  );
+// The persistent experience in the root layout draws this page.
+export default function Page() {
+  return null;
 }

@@ -1,0 +1,10 @@
+{
+  "site": [72.877, 19.278],
+  "places": {
+    "metro": { "lngLat": [72.8802, 19.2777], "by": "foot" },
+    "weh": { "lngLat": [72.8828, 19.2722], "by": "foot" },
+    "highway": { "lngLat": [72.8855, 19.274], "by": "foot" },
+    "dahisar": { "lngLat": [72.8719, 19.2578], "by": "car" },
+    "mira-road-station": { "lngLat": [72.8561, 19.2817], "by": "car" }
+  }
+}

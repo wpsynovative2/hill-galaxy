@@ -1,49 +1,59 @@
-# Hill Galaxy Phase II
+# Hill Galaxy Phase II: presentation site
 
-Sales site for Hill Galaxy Phase II, Mira Road (E), by RR Builders.
-Next.js 16 (App Router, Cache Components), TypeScript and Tailwind CSS 4.
+A full-screen sales presentation for Hill Galaxy Phase II, Mira Road East (RR Builders). It follows the structure, motion and palette of the reference presentation it was modelled on. Next.js 16 (App Router, Cache Components), TypeScript, Tailwind CSS 4, GSAP, three.js with React Three Fiber, MapLibre and Marzipano.
+
+**This is a private showcase.** Some media and the fonts are placeholders taken from the reference; see [PLACEHOLDERS.md](PLACEHOLDERS.md). Replace them before the site goes live. The site asks search engines not to index it.
 
 ```bash
 npm install
 npm run dev      # http://localhost:3000
-npm run build    # production build; every page is prerendered as static HTML
+npm run build    # every page prerenders as static HTML
 ```
 
-## Pages
+## How it works
 
-| Route | What it shows |
-|---|---|
-| `/` | Hero, tagline and links into the site. Scroll or swipe to continue to The Vision. |
-| `/the-vision` | Six chapters; scroll, swipe or use ↑/↓ to move between them. |
-| `/tower` | The tower in 360°, from the orbit renders. Drag, scroll or use ←/→ to turn it; switch day/evening. |
-| `/residences` | Floor picker for all 26 floors, zoomable plans, room sizes for each home on the typical floor, 1 BHK in 3D. |
-| `/specifications` | The building at a glance. |
-| `/amenities` | The 3rd-floor amenities. |
-| `/location` | Address, connectivity, site office and map. |
-| `/gallery` | Renders and amenity images, filterable. |
-| `/film` | Walkthrough, drone view and short film. |
-| `/e-brochure` | Brochure page by page, with PDF download. |
-| `/about-us` | Developer, partner, offices, MahaRERA registration. |
+- **The shell:** one persistent client experience, `components/shell/experience.tsx`, rendered by `app/layout.tsx`. It holds:
+  - the full-screen gate
+  - the WebGL silk background
+  - the header and menu
+  - the route stage, which plays each page's leave and reveal animations
+- **Pages:** each route folder under `app/` sets only the title and returns `null`. `components/screens/registry.tsx` maps the route to its screen.
+- **Motion:**
+  - `lib/reveal.ts` animates anything marked `data-reveal` (rise, lines, mask, draw and others) as a page arrives.
+  - `lib/gsap.ts` defines the two curves everything uses: `silk` and `curtain`.
+- **Background moods:** `lib/scene.ts` holds the background's moods; each route names one in `content/site.ts`.
 
-## Where things live
+## Sections
 
-- `content/` holds all copy and data. Edit text here, not in components.
-  - `site.ts`: name, tagline, disclaimer, logos, page order and menu.
-  - `project.ts`: developer, RERA, facts, amenities, floors and room sizes, location, films, brochure.
-  - `vision.ts`: the six chapters. `gallery.ts`: gallery items. `renders.ts`: stills from the orbit.
-- `app/globals.css`: colour palette, type and shared component styles. The palette is the `@theme` block at the top; change those hex values to re-skin the site.
-- `components/`: page components, by page.
-
-Search for `TODO(client)` to find details still to confirm.
+| Route | Screen | Built from |
+|---|---|---|
+| `/` | Title card; Enter opens the menu | Hill Galaxy wordmark (`scripts/trace_logos.py`) |
+| `/about-us` | Legacy figures, projects map, landmark projects | `content/about.ts` |
+| `/galaxy-life` | Six chapters with drawn type art | `content/galaxy-life.ts`, `scripts/make_type_art.py` |
+| `/tower` | 360° orbit, Day / Evening / Night | `public/orbit` frames; night is graded from the evening set |
+| `/residences` | Visual selection on the elevation, unit finder | `content/residences.ts` (sample units) |
+| `/layouts` | Podium and amenities floor plans with a key | `content/layouts.ts` |
+| `/floor-plans` | Plans by floor, homes, room sizes, 1 BHK in 3D | `content/project.ts` |
+| `/specifications` | Four categories | `content/specifications.ts` |
+| `/amenities` | Amenities in groups, auto-advancing | `content/amenities.ts` |
+| `/views` | 360° aerial panoramas | placeholder tiles |
+| `/location` | Live map (OpenFreeMap) with the tower in 3D | `content/location.ts` |
+| `/gallery` | Carousel of renders and amenities | `content/renders.ts` |
+| `/films` | Walkthrough, drone view, short film | `public/film` |
+| `/e-brochure` | Page by page, PDF download | `public/brochure` |
 
 ## Assets
 
-Source files from the client live outside the repo in `../Inputes`. Two scripts turn them into web assets:
+Client source files live outside the repo in `../Inputes`.
 
 ```bash
 node scripts/process-renders.mjs      # orbit frames -> public/orbit, stills -> assets/renders
-python scripts/process_inputs.py      # logos, brochure, amenities, plans, films (needs Pillow, PyMuPDF, ffmpeg)
-python scripts/process_inputs.py --skip-video   # everything except the films
+python scripts/process_inputs.py      # logos, brochure, amenities, plans, films (Pillow, PyMuPDF, ffmpeg)
+python scripts/trace_logos.py components/brand/logo-paths.ts   # logos -> SVG paths (potracer)
+python scripts/make_type_art.py       # chapter type art from the display font (fontTools)
+node scripts/fetch-routes.mjs         # map routes along OpenStreetMap roads -> content/routes.ts
 ```
 
-The films in `public/film` total about 104 MB. For production, consider hosting them on YouTube or Vimeo and pointing `films` in `content/project.ts` at those.
+The location map's coordinates (the site and each place's pin, and whether its route is on foot or by car) are in `content/map-points.json`. After changing any of them, re-run `fetch-routes.mjs`. If a route takes an odd way round, add `"via": [[lng, lat], ...]` to that place to steer it.
+
+Search for `TODO(client)` and `PLACEHOLDER` to find what is still to come.
