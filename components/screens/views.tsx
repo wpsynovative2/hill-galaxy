@@ -8,16 +8,14 @@ import { gsap, prefersReducedMotion } from "@/lib/gsap";
  * 360° aerial panoramas, one per light, stacked as layers of one Marzipano
  * scene and crossfaded. The view turns slowly on its own and pauses while
  * the visitor drags.
- * PLACEHOLDER: these panoramas are from another site's drone shoot; replace
- * with Hill Galaxy's own (see public/placeholder/views).
+ * PLACEHOLDER: the photo's GPS puts it 16 km from Hill Galaxy; replace with
+ * the project's own (scripts/process_inputs.py cuts the tiles). To bring back
+ * the light switch, shoot evening and night from the same spot and add them to
+ * LIGHTS.
  */
-const ROOT = "/placeholder/views";
-const LIGHTS = [
-  { id: "day", label: "Day", caption: "The suburb in daylight." },
-  { id: "evening", label: "Evening", caption: "The sun sets over the suburb." },
-  { id: "night", label: "Night", caption: "The city lights up after dark." },
-] as const;
-type LightId = (typeof LIGHTS)[number]["id"];
+const ROOT = "/panorama";
+type LightId = "day";
+const LIGHTS: { id: LightId; label: string; caption: string }[] = [{ id: "day", label: "Day", caption: "The suburb in daylight." }];
 
 const DEG = Math.PI / 180;
 const LEVELS = [
@@ -25,8 +23,9 @@ const LEVELS = [
   { tileSize: 512, size: 512 },
   { tileSize: 512, size: 1024 },
   { tileSize: 512, size: 2048 },
+  { tileSize: 512, size: 4096 },
 ];
-const START = { yaw: 0.105, pitch: 0.03, fov: 1.47 };
+const START = { yaw: -0.28, pitch: 0.14, fov: 1.47 };
 const SPIN = 2.3 * DEG; // radians per second
 const SPIN_EASE = 0.6; // seconds to reach full spin
 const RESUME_MS = 4000;
@@ -35,12 +34,12 @@ type Pano = { view: { yaw(): number; setYaw(y: number): void }; layers: Record<L
 
 export function ViewsScreen() {
   const { menuOpen, gated } = useExperience();
-  const [light, setLight] = useState<LightId>("evening");
+  const [light, setLight] = useState<LightId>("day");
   const [playing, setPlaying] = useState(true);
   const [failed, setFailed] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const pano = useRef<Pano | null>(null);
-  const weights = useRef<Record<LightId, number>>({ day: 0, evening: 1, night: 0 });
+  const weights = useRef<Record<LightId, number>>({ day: 1 });
   const yawTween = useRef({ yaw: 0 });
   const spin = useRef({ pace: 0, held: false, last: 0, resume: 0 as ReturnType<typeof setTimeout> | 0, on: true });
 
@@ -188,7 +187,9 @@ export function ViewsScreen() {
         // eslint-disable-next-line @next/next/no-img-element -- still when WebGL is unavailable
         <img src={`${ROOT}/${light}/still.webp`} alt="" className="absolute inset-0 size-full object-cover" />
       )}
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(18,11,13,.6),transparent_32%,transparent_70%,rgba(18,11,13,.75))]" />
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(18,11,13,.6),transparent_32%,transparent_62%,rgba(18,11,13,.85))]" />
+      {/* Keeps the words readable over a white sky and bright roofs. */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_140%_40%_at_0%_0%,rgba(18,11,13,.8),rgba(18,11,13,.35)_55%,transparent),radial-gradient(ellipse_140%_35%_at_0%_100%,rgba(18,11,13,.75),transparent)] sm:bg-[radial-gradient(ellipse_55%_55%_at_0%_0%,rgba(18,11,13,.8),rgba(18,11,13,.35)_55%,transparent),radial-gradient(ellipse_45%_45%_at_0%_100%,rgba(18,11,13,.75),transparent)]" />
       <div className="page pointer-events-none flex flex-col">
         <div className="pointer-events-auto max-w-md">
           <PageTitle id="views" title="Views" subtitle="The city from above" />
@@ -198,21 +199,25 @@ export function ViewsScreen() {
       <div className="pointer-events-none absolute inset-x-(--gutter) bottom-[max(clamp(1rem,4vh,2.5rem),var(--credit-space))] flex flex-wrap items-end justify-between gap-4">
         <div data-reveal="">
           <p className="eyebrow">
-            {current.label} · <span className="num">120 m</span> aerial
+            {current.label} · <span className="num">115 m</span> aerial
           </p>
           <p key={light} className="menu-caption mt-2 text-[clamp(1rem,1.3vw,1.25rem)] text-ivory">
             {current.caption}
           </p>
         </div>
         <div data-reveal="" className="glass-panel pointer-events-auto flex items-center gap-1.5 rounded-full p-1.5">
-          <div role="group" aria-label="Light" className="flex items-center gap-1">
-            {LIGHTS.map((l) => (
-              <button key={l.id} type="button" className="chip" aria-pressed={light === l.id} onClick={() => choose(l.id)}>
-                {l.label}
-              </button>
-            ))}
-          </div>
-          <span className="mx-1 h-6 w-px bg-line" aria-hidden="true" />
+          {LIGHTS.length > 1 && (
+            <>
+              <div role="group" aria-label="Light" className="flex items-center gap-1">
+                {LIGHTS.map((l) => (
+                  <button key={l.id} type="button" className="chip" aria-pressed={light === l.id} onClick={() => choose(l.id)}>
+                    {l.label}
+                  </button>
+                ))}
+              </div>
+              <span className="mx-1 h-6 w-px bg-line" aria-hidden="true" />
+            </>
+          )}
           <button type="button" className="btn-icon border-transparent!" aria-label={playing ? "Pause turning" : "Turn the view"} onClick={() => setPlaying((p) => !p)}>
             <PlayPause paused={!playing} />
           </button>

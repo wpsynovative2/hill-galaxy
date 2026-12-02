@@ -104,7 +104,7 @@ export function ResidencesScreen() {
         </div>
       </div>
 
-      <div className="relative min-h-[46vh] flex-1 split:min-h-0">
+      <div className={`relative min-h-[46vh] flex-1 split:min-h-0 ${mode === "finder" ? "stack:flex-none" : ""}`}>
         {mode === "visual" ? (
           <div ref={panel} role="region" aria-label="Visual selection" className="absolute inset-0 flex flex-col gap-4">
             <div className="flex items-center justify-between gap-4">

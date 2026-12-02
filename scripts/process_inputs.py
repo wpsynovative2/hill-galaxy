@@ -1,6 +1,6 @@
 """Turn the client's source files into web-ready assets.
 
-    python scripts/process_inputs.py [--input ../Inputes] [--skip-video | --only-video]
+    python scripts/process_inputs.py [--input ../Inputes] [--skip-video | --only-video | --only-panorama]
 
 Needs Pillow, PyMuPDF and ffmpeg on PATH. The orbit frames are handled
 separately by scripts/process-renders.mjs.
@@ -10,6 +10,7 @@ Reads from the input folder:
     HILL GALAXY BROCHURE FINAL VERSIONn.pdf
     *-plan.png                            floor plans
     *.mp4                                 films
+    Deep_landmark.jpg                     360° drone panorama (equirectangular)
 
 Writes:
     public/brand/          logos as alpha masks, RERA QR code
@@ -20,6 +21,7 @@ Writes:
     assets/plans/          floor plans
     assets/plans/units/    each home cut out of the typical floor plan (content/unit-outlines.json)
     assets/film/           film poster frames
+    public/panorama/day/   the panorama as Marzipano cube tiles
     assets/renders/        elevation cut-out
 """
 
@@ -55,6 +57,10 @@ AMENITY_XREFS = {
 }
 # 1 BHK isometric on page 6, with its transparency mask.
 ISOMETRIC_XREF, ISOMETRIC_MASK = 20, 19
+
+PANORAMA = "Deep_landmark.jpg"
+# Cube face sizes, in step with LEVELS in components/screens/views.tsx.
+PANORAMA_LEVELS = (256, 512, 1024, 2048, 4096)
 
 PLANS = {
     "first-second-floor-realistic-plan.png": "podium-parking",
@@ -204,16 +210,59 @@ def films(src: Path) -> None:
         frame.unlink()
 
 
+def panorama(src: Path) -> None:
+    """Cut the 360° photo into cube-map tiles (levels as in components/screens/views.tsx)."""
+    print("Panorama")
+    photo, target = src / PANORAMA, ROOT / "public" / "panorama" / "day"
+    if target.exists():
+        shutil.rmtree(target)
+
+    def look(path: Path, yaw: float, pitch: float, h_fov: float, v_fov: float, w: int, h: int) -> Image.Image:
+        subprocess.run(
+            ["ffmpeg", "-v", "error", "-y", "-i", str(photo), "-vf",
+             f"v360=input=e:output=flat:h_fov={h_fov}:v_fov={v_fov}:yaw={yaw}:pitch={pitch}:w={w}:h={h}:interp=lanczos",
+             "-frames:v", "1", str(path)],
+            check=True,
+        )
+        image = Image.open(path).convert("RGB")
+        path.unlink()
+        return image
+
+    scratch = out("public", "panorama", "face.png")
+    faces = {}
+    for name, (yaw, pitch) in {"b": (180, 0), "d": (0, -90), "f": (0, 0), "l": (-90, 0), "r": (90, 0), "u": (0, 90)}.items():
+        faces[name] = look(scratch, yaw, pitch, 90, 90, PANORAMA_LEVELS[-1], PANORAMA_LEVELS[-1])
+        for z, size in enumerate(PANORAMA_LEVELS):
+            face = faces[name].resize((size, size), Image.LANCZOS)
+            tile = min(512, size)
+            for y in range(size // tile):
+                for x in range(size // tile):
+                    crop = face.crop((x * tile, y * tile, (x + 1) * tile, (y + 1) * tile))
+                    crop.save(out("public", "panorama", "day", str(z), name, str(y), f"{x}.jpg"), quality=82, optimize=True, progressive=True)
+
+    preview = Image.new("RGB", (256, 256 * 6))
+    for i, name in enumerate("bdflru"):
+        preview.paste(faces[name].resize((256, 256), Image.LANCZOS), (0, 256 * i))
+    preview.save(out("public", "panorama", "day", "preview.jpg"), quality=75)
+    # What the page shows without WebGL: its opening view.
+    save_webp(look(scratch, -16, -8, 110, 78, 1920, 1080), out("public", "panorama", "day", "still.webp"), quality=80)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--input", default=str(ROOT.parent / "Inputes"))
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--skip-video", action="store_true")
     group.add_argument("--only-video", action="store_true")
+    group.add_argument("--only-panorama", action="store_true")
     args = parser.parse_args()
     src = Path(args.input).resolve()
 
+    if args.only_panorama:
+        panorama(src)
+        return
     if not args.only_video:
+        panorama(src)
         brand(src)
         brochure(src)
         plans(src)

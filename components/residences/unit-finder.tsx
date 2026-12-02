@@ -1,9 +1,11 @@
+import Image from "next/image";
 import { forwardRef, useMemo, useState, type ReactNode } from "react";
 import { ArrowLong, CloseIcon } from "@/components/ui/icons";
 import { RangeDual } from "@/components/ui/range-dual";
 import { floorTypes } from "@/content/project";
 import { featureLabels, units, unitFloors, type Feature, type Unit } from "@/content/residences";
 import { pad2 } from "@/content/site";
+import { unitPlans } from "@/content/unit-plans";
 
 const typical = floorTypes.find((t) => t.id === "typical")!;
 const homeIds = (typical.homes ?? []).map((h) => h.id);
@@ -56,7 +58,7 @@ export const UnitFinder = forwardRef<HTMLDivElement, Props>(function UnitFinder(
   const count = (pred: (u: Unit) => boolean, skip: "config" | "home" | "feature") => units.filter((u) => matches(u, skip) && pred(u)).length;
 
   return (
-    <div ref={ref} role="region" aria-label="Unit finder" className="finder-in absolute inset-0 flex flex-col gap-[clamp(0.75rem,2vh,1.25rem)]">
+    <div ref={ref} role="region" aria-label="Unit finder" className="finder-in flex flex-col split:absolute split:inset-0 gap-[clamp(0.75rem,2vh,1.25rem)]">
       <div className="flex items-start justify-between gap-4">
         <div>
           <p className="eyebrow">02 · Unit finder</p>
@@ -69,8 +71,8 @@ export const UnitFinder = forwardRef<HTMLDivElement, Props>(function UnitFinder(
         </button>
       </div>
 
-      <div className="flex min-h-0 flex-1 flex-col gap-[clamp(1rem,2vw,1.75rem)] split:flex-row">
-        <aside data-own-gesture="" className="glass-panel page-scroll flex shrink-0 flex-col rounded-sm px-4 py-3 split:w-[19rem]">
+      <div className="flex flex-1 flex-col gap-[clamp(1rem,2vw,1.75rem)] split:min-h-0 split:flex-row">
+        <aside data-own-gesture="" className="glass-panel page-scroll flex shrink-0 flex-col rounded-sm px-4 py-3 split:w-[19rem] stack:overflow-visible">
           <Filter title="Configuration">
             {["1 BHK"].map((c) => (
               <Chip key={c} pressed={configs.has(c)} onClick={() => setConfigs(toggle(configs, c))} count={count((u) => u.configuration === c, "config")}>
@@ -117,7 +119,7 @@ export const UnitFinder = forwardRef<HTMLDivElement, Props>(function UnitFinder(
           </Filter>
         </aside>
 
-        <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-3">
+        <div className="flex min-w-0 flex-1 flex-col gap-3 split:min-h-0">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="text-[0.62rem] tracking-[0.2em] text-muted uppercase" aria-live="polite">
               <span className="num text-fg">{shown.length}</span> homes · <span className="num text-fg">{types.length}</span> plan types
@@ -140,7 +142,7 @@ export const UnitFinder = forwardRef<HTMLDivElement, Props>(function UnitFinder(
             </div>
           </div>
 
-          <div className="page-scroll -mx-1 min-h-0 flex-1 px-1" data-own-gesture="">
+          <div className="page-scroll -mx-1 flex-1 px-1 split:min-h-0 stack:overflow-visible" data-own-gesture="">
             {shown.length === 0 ? (
               <p className="py-12 text-center text-[0.72rem] tracking-[0.2em] text-muted uppercase">No homes match. Widen a filter.</p>
             ) : view === "plans" ? (
@@ -213,19 +215,22 @@ function Chip({ pressed, onClick, count, children }: { pressed: boolean; onClick
   );
 }
 
-/** A home type: its corner of the typical floor plan, and how many such homes match. */
+/** A home type: its plan, and how many such homes match. */
 function PlanCard({ home, homes, onView, onHomes }: { home: string; homes: Unit[]; onView: () => void; onHomes: () => void }) {
-  const marker = typical.homes!.find((h) => h.id === home)!;
   const floors = homes.map((h) => h.floor);
   const area = homes[0].area;
   return (
     <article data-tone="light" className="flex flex-col overflow-hidden rounded-sm bg-cream-50 text-fg">
-      <div
-        className="relative h-[clamp(9rem,22vh,13rem)] bg-cream-100 bg-no-repeat"
-        style={{ backgroundImage: `url(${typical.plan.src})`, backgroundSize: "260%", backgroundPosition: `${marker.x}% ${marker.y}%` }}
-        role="img"
-        aria-label={`Unit ${pad2(Number(home))} on the typical floor plan`}
-      >
+      <div className="relative h-[clamp(13rem,32vh,19rem)] bg-cream-100/60 px-6 pt-12 pb-6">
+        <div className="relative size-full">
+          <Image
+            src={unitPlans[home].image}
+            alt={`Plan of unit ${pad2(Number(home))} on the typical floor`}
+            fill
+            sizes="(min-width: 1280px) 22vw, (min-width: 640px) 45vw, 90vw"
+            className="object-contain"
+          />
+        </div>
         <span className="absolute top-3 left-3 rounded-full bg-gold-500 px-2.5 py-1 text-[0.55rem] font-medium tracking-[0.2em] text-espresso uppercase">
           Typical floor
         </span>

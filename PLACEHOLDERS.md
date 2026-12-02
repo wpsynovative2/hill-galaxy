@@ -8,7 +8,6 @@ The showcase uses some files taken from the reference presentation, plus sample 
 |---|---|---|
 | `fonts/gotham-*.woff2`, `fonts/avenir-lt-std-black.woff2`, `fonts/swiss721-*.woff2` | Whole site | Licensed copies of Gotham, Avenir LT Std and Swiss 721 (commercial typefaces), or free alternatives such as Montserrat |
 | `fonts/billie-eilish.woff2` | Headings, chapter type art | A display face the client has rights to; then re-run `scripts/make_type_art.py` |
-| `views/day`, `views/evening`, `views/night` | Views | Drone 360° panoramas shot at Hill Galaxy, as Marzipano cube tiles (these show another location) |
 | `about/legacy-skyline-*.webp`, `about/landmarks-hands-*.webp` | About Us | RR Builders photography |
 | `about/mumbai-map.svg` | About Us, projects map | Fine to keep if licensed, or redraw |
 
@@ -22,4 +21,5 @@ The showcase uses some files taken from the reference presentation, plus sample 
 | `content/about.ts` | Figures are Hill Galaxy facts, not company figures | Years in business, homes delivered, full project list, logos |
 | `content/specifications.ts` | From the brochure only | Room-by-room specification sheet |
 | `components/tower/orbit-view.tsx` | Night is graded from the evening renders | Night renders of the same 91-frame orbit |
+| `public/panorama/day` | Views: `Deep_landmark.jpg`; its GPS (19.4149, 72.8275) is 16 km north of the site, so the page still says "sample view" | Drone 360° photos above Hill Galaxy, by day, evening and night from the same spot |
 | `components/shell/experience.tsx` | Agency credit | The agency's own logo |

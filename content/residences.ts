@@ -1,31 +1,4 @@
-import elevation from "@/assets/renders/elevation-cutout.webp";
-import { floorTypeFor, floorTypes, TOP_FLOOR, type PlanHome } from "./project";
-
-/*
- * Floors on the elevation render (assets/renders/elevation-cutout.webp,
- * 1371 x 2200). Measured from the refuge recesses on floors 5 (y 1593) and
- * 10 (y 1260): a floor is 66.6 px. The podium floors were measured by eye.
- */
-export const elevationImage = { src: elevation, alt: "Elevation of Hill Galaxy Phase II, from the podium to the crown" };
-
-const H = 2200;
-const W = 1371;
-const PITCH = (1593 - 1260) / 5;
-
-/** Each floor's band on the elevation, as fractions of the image (top, bottom, left, right). */
-export const floorBands: { n: number; top: number; bottom: number; left: number; right: number }[] = Array.from({ length: TOP_FLOOR }, (_, i) => {
-  const n = i + 1;
-  let top: number;
-  let bottom: number;
-  if (n >= 4) {
-    top = 1593 - (n - 5) * PITCH;
-    bottom = top + PITCH;
-  } else if (n === 3) [top, bottom] = [1736, 1830];
-  else if (n === 2) [top, bottom] = [1840, 1950];
-  else [top, bottom] = [1950, 2060];
-  const podium = n <= 3;
-  return { n, top: top / H, bottom: bottom / H, left: (podium ? 335 : 400) / W, right: (podium ? 1053 : 1037) / W };
-});
+import { floorTypeFor, floorTypes, type PlanHome } from "./project";
 
 /** Floors with homes, lowest first. */
 export const residentialFloors = floorTypes.filter((t) => t.residential).flatMap((t) => t.floors).sort((a, b) => a - b);

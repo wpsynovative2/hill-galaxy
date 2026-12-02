@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { elevationImage, floorBands } from "@/content/residences";
+import { elevationFloors, elevationImage } from "@/content/elevation-floors";
 
 type Props = {
   selected: number | null;
@@ -10,16 +10,19 @@ type Props = {
   onPick: (n: number) => void;
 };
 
+const { width, height } = elevationImage.src;
+
 /**
- * The tower's elevation with every floor laid over it as a band: point at a
- * floor to preview it, click to choose it. The chosen floor is ruled in gold
- * along its slab and ceiling and the rest of the tower steps back.
+ * The tower's elevation with every floor outlined along its walls, recesses and
+ * balconies: point at a floor to preview it, click to choose it. The floor
+ * lights up in gold along its slab and ceiling and the rest of the tower steps
+ * back.
  */
 export function ElevationPicker({ selected, hovered, pickable, onHover, onPick }: Props) {
   const focus = selected ?? hovered;
   return (
     <div className="absolute inset-0 grid place-items-center" onPointerLeave={() => onHover(null)}>
-      <div className="relative h-full max-h-full" style={{ aspectRatio: `${elevationImage.src.width} / ${elevationImage.src.height}` }}>
+      <div className="relative h-full max-h-full" style={{ aspectRatio: `${width} / ${height}` }}>
         <Image
           src={elevationImage.src}
           alt={elevationImage.alt}
@@ -29,36 +32,43 @@ export function ElevationPicker({ selected, hovered, pickable, onHover, onPick }
           draggable={false}
           loading="eager"
         />
-        {floorBands.map((b) => {
-          const can = pickable(b.n);
-          const isSelected = selected === b.n;
-          const isHovered = hovered === b.n && !isSelected;
-          return (
-            <button
-              key={b.n}
-              type="button"
-              disabled={!can}
-              aria-pressed={isSelected}
-              aria-label={`Floor ${b.n}`}
-              onPointerEnter={() => can && onHover(b.n)}
-              onFocus={() => can && onHover(b.n)}
-              onClick={() => onPick(b.n)}
-              className={`absolute border-y outline-none transition-[background-color,border-color,opacity] duration-300 disabled:cursor-default ${
-                isSelected
-                  ? "border-gold-300 bg-gold-300/40 mix-blend-normal"
-                  : isHovered
-                    ? "border-gold-200/80 bg-gold-200/25"
-                    : "border-transparent bg-transparent"
-              } ${can ? "cursor-pointer" : ""}`}
-              style={{
-                top: `${b.top * 100}%`,
-                height: `${(b.bottom - b.top) * 100}%`,
-                left: `${b.left * 100}%`,
-                width: `${(b.right - b.left) * 100}%`,
+        <svg viewBox={`0 0 ${width} ${height}`} className="absolute inset-0 size-full" aria-label="Floors" role="group">
+          <defs>
+            <filter id="floor-glow" x="0" y="0" width={width} height={height} filterUnits="userSpaceOnUse">
+              <feGaussianBlur stdDeviation="9" />
+            </filter>
+          </defs>
+          {elevationFloors.map(({ n, path }) => (
+            <path
+              key={n}
+              d={path}
+              fill="transparent"
+              className={`outline-none ${pickable(n) ? "cursor-pointer" : "pointer-events-none"}`}
+              role="button"
+              tabIndex={pickable(n) ? 0 : undefined}
+              aria-disabled={!pickable(n)}
+              aria-pressed={selected === n}
+              aria-label={`Floor ${n}`}
+              onPointerEnter={() => onHover(n)}
+              onFocus={() => onHover(n)}
+              onClick={() => onPick(n)}
+              onKeyDown={(e) => {
+                if (e.key !== "Enter" && e.key !== " ") return;
+                e.preventDefault();
+                onPick(n);
               }}
             />
-          );
-        })}
+          ))}
+          {elevationFloors.map(({ n, path }) => {
+            const state = selected === n ? "selected" : hovered === n ? "hovered" : undefined;
+            return (
+              <g key={n} className={`pointer-events-none transition-opacity duration-300 ${state ? "" : "opacity-0"}`} strokeLinejoin="round">
+                {state && <path d={path} className="fill-none stroke-gold-300" strokeWidth={state === "selected" ? 22 : 12} opacity="0.75" filter="url(#floor-glow)" />}
+                <path d={path} className={state === "selected" ? "fill-gold-400/45 stroke-cream-50" : "fill-gold-300/25 stroke-cream-100"} strokeWidth={state === "selected" ? 8 : 4} />
+              </g>
+            );
+          })}
+        </svg>
       </div>
     </div>
   );

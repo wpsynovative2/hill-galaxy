@@ -8,7 +8,7 @@ const OrbitView = dynamic(() => import("@/components/tower/orbit-view"), {
   ssr: false,
   loading: () => (
     // eslint-disable-next-line @next/next/no-img-element -- placeholder while the viewer loads
-    <img src={ORBIT.posters.day} alt="" className="absolute inset-0 size-full scale-[1.32] object-cover" />
+    <img src={ORBIT.posters.day} alt="" className="absolute inset-0 size-full object-cover" />
   ),
 });
 
@@ -29,7 +29,6 @@ export function TowerScreen() {
           light={light}
           keys
           turn={turn}
-          zoom={1.32}
           onFirstMove={() => setMoved(true)}
           label="Rendered 360 degree orbit of Hill Galaxy Phase II in its neighbourhood. Drag, swipe or use the left and right arrow keys to turn it."
         />

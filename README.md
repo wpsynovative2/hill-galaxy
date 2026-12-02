@@ -36,7 +36,7 @@ npm run build    # every page prerenders as static HTML
 | `/floor-plans` | Plans by floor; point at a home to outline it, click for its unit plan; 1 BHK in 3D | `content/project.ts`, `content/unit-outlines.json` |
 | `/specifications` | Four categories | `content/specifications.ts` |
 | `/amenities` | Amenities in groups, auto-advancing | `content/amenities.ts` |
-| `/views` | 360° aerial panoramas | placeholder tiles |
+| `/views` | 360° aerial panorama, by day | `public/panorama`, cut from `Inputes/Deep_landmark.jpg` by `process_inputs.py` |
 | `/location` | Live map (OpenFreeMap) with the tower's 3D model | `content/location.ts`, `public/models/tower.glb` |
 | `/gallery` | Carousel of renders and amenities | `content/renders.ts` |
 | `/films` | Walkthrough, drone view, short film | `public/film` |
@@ -49,7 +49,7 @@ Client source files live outside the repo in `../Inputes`.
 ```bash
 node scripts/process-renders.mjs      # orbit frames -> public/orbit, stills -> assets/renders
 node scripts/build-orbit-mattes.mjs   # tower masks for the change of light -> public/orbit/matte (new renders need a new scripts/orbit-camera.json)
-python scripts/process_inputs.py      # logos, brochure, amenities, plans, films (Pillow, PyMuPDF, ffmpeg)
+python scripts/process_inputs.py      # logos, brochure, amenities, plans, panorama, films (Pillow, PyMuPDF, ffmpeg)
 python scripts/trace_logos.py components/brand/logo-paths.ts   # logos -> SVG paths (potracer)
 python scripts/make_type_art.py       # chapter type art from the display font (fontTools)
 node scripts/build-tower-model.mjs    # ELEVATION 02.glb -> public/models/tower.glb (levelled, real metres, 648 MB -> 1 MB)

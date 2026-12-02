@@ -25,6 +25,8 @@ const FRAGMENT = /* glsl */ `
   uniform sampler2D uMatte; // white where the tower is
   uniform vec2 uCover;   // share of the render across the view (cover fit and zoom)
   uniform vec2 uShift;   // offset of the render's centre, in render uv
+  uniform vec2 uSize;    // render size, in pixels
+  uniform float uFoot;   // render pixels per screen pixel
   uniform float uT;      // light change progress; 1 = settled
   uniform float uFromW;
   uniform float uToW;
@@ -36,6 +38,34 @@ const FRAGMENT = /* glsl */ `
   float luma(vec3 c) { return dot(c, vec3(0.299, 0.587, 0.114)); }
   // Frames are uploaded top row first.
   vec2 tc(vec2 p) { return vec2(p.x, 1.0 - p.y); }
+
+  // A frame at the screen's own resolution: bicubic (Catmull-Rom) when it is
+  // enlarged, four samples a pixel when it is reduced, untouched at 1:1.
+  vec3 read(sampler2D frame, vec2 q) {
+    if (uFoot > 1.02) {
+      vec2 d = uFoot / uSize;
+      return 0.25 * (
+        texture2D(frame, q + d * vec2(0.125, 0.375)).rgb + texture2D(frame, q + d * vec2(-0.375, 0.125)).rgb +
+        texture2D(frame, q + d * vec2(-0.125, -0.375)).rgb + texture2D(frame, q + d * vec2(0.375, -0.125)).rgb);
+    }
+    if (uFoot > 0.98) return texture2D(frame, q).rgb;
+    vec2 at = q * uSize;
+    vec2 mid = floor(at - 0.5) + 0.5;
+    vec2 f = at - mid;
+    vec2 w0 = f * (-0.5 + f * (1.0 - 0.5 * f));
+    vec2 w1 = 1.0 + f * f * (1.5 * f - 2.5);
+    vec2 w2 = f * (0.5 + f * (2.0 - 1.5 * f));
+    vec2 w3 = f * f * (0.5 * f - 0.5);
+    vec2 w12 = w1 + w2;
+    vec2 p0 = (mid - 1.0) / uSize;
+    vec2 p12 = (mid + w2 / w12) / uSize;
+    vec2 p3 = (mid + 2.0) / uSize;
+    vec3 c =
+      texture2D(frame, vec2(p0.x, p0.y)).rgb * w0.x * w0.y + texture2D(frame, vec2(p12.x, p0.y)).rgb * w12.x * w0.y + texture2D(frame, vec2(p3.x, p0.y)).rgb * w3.x * w0.y +
+      texture2D(frame, vec2(p0.x, p12.y)).rgb * w0.x * w12.y + texture2D(frame, p12).rgb * w12.x * w12.y + texture2D(frame, vec2(p3.x, p12.y)).rgb * w3.x * w12.y +
+      texture2D(frame, vec2(p0.x, p3.y)).rgb * w0.x * w3.y + texture2D(frame, vec2(p12.x, p3.y)).rgb * w12.x * w3.y + texture2D(frame, p3).rgb * w3.x * w3.y;
+    return clamp(c, 0.0, 1.0);
+  }
 
   // Night from the evening render: the sky goes to plum dark, the scene
   // dims, warm-lit facades keep a glow as if floodlit.
@@ -53,9 +83,9 @@ const FRAGMENT = /* glsl */ `
   // The render at light w: 0 day, 0.5 evening, 1 night.
   vec3 plate(vec2 p, float w) {
     vec2 q = tc(p);
-    if (w <= 0.0) return texture2D(uDay, q).rgb;
-    vec3 eve = texture2D(uEve, q).rgb;
-    if (w < 0.5) return mix(texture2D(uDay, q).rgb, eve, smoothstep(0.0, 1.0, w * 2.0));
+    if (w <= 0.0) return read(uDay, q);
+    vec3 eve = read(uEve, q);
+    if (w < 0.5) return mix(read(uDay, q), eve, smoothstep(0.0, 1.0, w * 2.0));
     return mix(eve, nightOf(eve, p), smoothstep(0.0, 1.0, (w - 0.5) * 2.0));
   }
 
@@ -134,8 +164,6 @@ function frameTexture() {
   return t;
 }
 
-const coarsePointer = () => window.matchMedia?.("(pointer: coarse)").matches;
-
 type Turn = { count: number; direction: number };
 
 export type OrbitViewProps = {
@@ -199,7 +227,7 @@ export default function OrbitView({ light = "day", turn, zoom = 1, keys = false,
           frameloop="demand"
           flat
           linear
-          dpr={[1, coarsePointer() ? 1.5 : 1.75]}
+          dpr={[1, 2]}
           gl={{ antialias: false, alpha: false, powerPreference: "high-performance" }}
         >
           <OrbitPlane engine={engine} controller={controller} light={light} zoom={zoom} onReady={() => setReady(true)} />
@@ -259,6 +287,8 @@ class ViewState {
       uMatte: { value: this.textures.matte },
       uCover: { value: new THREE.Vector2(1, 1) },
       uShift: { value: new THREE.Vector2() },
+      uSize: { value: new THREE.Vector2(engine.cache.width, (engine.cache.width * 9) / 16) },
+      uFoot: { value: 1 },
       uT: { value: 1 },
       uFromW: { value: this.light },
       uToW: { value: this.light },
@@ -285,7 +315,7 @@ class ViewState {
   }
 
   /** Advance one frame; returns whether another frame is needed. */
-  step(delta: number, width: number, height: number) {
+  step(delta: number, width: number, height: number, dpr: number) {
     const dt = Math.min(delta, 0.05);
     const still = prefersReducedMotion();
     const cache = this.engine.cache;
@@ -365,6 +395,7 @@ class ViewState {
     const zoomTarget = 1 + (this.live.zoom - 1) * (0.35 + 0.65 * wide) * (0.2 + 0.8 * tall);
     this.zoom += (zoomTarget - this.zoom) * (still ? 1 : 1 - Math.exp(-dt * 8));
     u.uCover.value.copy(this.cover).divideScalar(this.zoom);
+    u.uFoot.value = (u.uCover.value.x * u.uSize.value.x) / Math.max(1, width * dpr);
 
     const near = (a: number, b: number) => Math.abs(a - b) < 0.002;
     return (
@@ -405,7 +436,7 @@ function OrbitPlane({ engine, controller, light, zoom, onReady }: { engine: Engi
   useEffect(() => () => view.release(), [view]);
 
   useFrame((state, delta) => {
-    if (view.step(delta, state.size.width, state.size.height)) invalidate();
+    if (view.step(delta, state.size.width, state.size.height, state.viewport.dpr)) invalidate();
   });
 
   return (

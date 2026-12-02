@@ -20,8 +20,8 @@ const SETS = { day: "RENDER DAY", evening: "RENDER EVENING" };
 
 // Keep in sync with ORBIT in content/orbit.ts
 const FRAME_SIZES = [
-  { width: 1920, quality: 72 },
-  { width: 1024, quality: 70 },
+  { width: 1920, quality: 90 },
+  { width: 1024, quality: 84 },
 ];
 
 // Hand-picked angles from the orbit, used as page and gallery stills.
@@ -72,7 +72,7 @@ for (const [set, folder] of Object.entries(SETS)) {
   const jobs = frames.flatMap((src, i) => FRAME_SIZES.map((size) => ({ src, i, ...size })));
   await pool(jobs, 6, ({ src, i, width, quality }) =>
     write(
-      sharp(src).resize({ width }).webp({ quality, effort: 5 }),
+      sharp(src).resize({ width }).webp({ quality, smartSubsample: true, effort: 5 }),
       path.join(ROOT, "public", "orbit", set, String(width), `${pad(i, 3)}.webp`),
     ),
   );

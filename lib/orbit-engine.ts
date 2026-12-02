@@ -27,12 +27,12 @@ export const ringDelta = (a: number, b: number, m: number) => {
   return d > m / 2 ? d - m : d;
 };
 
-/** Frame width for this screen: the small set unless it would look soft. */
+/** Frame width for this screen: the small set only where it is drawn at its own size. */
 function pickWidth() {
   const w = window.screen?.width ?? window.innerWidth;
   const h = window.screen?.height ?? window.innerHeight;
-  const needed = Math.max(w, (h * 16) / 9) * Math.min(window.devicePixelRatio || 1, 2) * 1.3;
-  return needed <= 1500 ? ORBIT.widths[0] : ORBIT.widths[1];
+  const needed = Math.max(w, (h * 16) / 9) * Math.min(window.devicePixelRatio || 1, 2);
+  return needed <= 1100 ? ORBIT.widths[0] : ORBIT.widths[1];
 }
 
 const lowMemory = () => ((navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8) <= 4;
