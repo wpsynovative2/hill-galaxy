@@ -18,6 +18,7 @@ Writes:
     assets/brochure/       brochure pages as images
     assets/amenities/      amenity renders taken from the brochure
     assets/plans/          floor plans
+    assets/plans/units/    each home cut out of the typical floor plan (content/unit-outlines.json)
     assets/film/           film poster frames
     assets/renders/        elevation cut-out
 """
@@ -25,12 +26,13 @@ Writes:
 from __future__ import annotations
 
 import argparse
+import json
 import shutil
 import subprocess
 from pathlib import Path
 
 import pymupdf
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -152,6 +154,27 @@ def brochure(src: Path) -> None:
 def plans(src: Path) -> None:
     for name, target in PLANS.items():
         save_webp(Image.open(src / name).convert("RGB"), out("assets", "plans", f"{target}.webp"), quality=88)
+    unit_plans(Image.open(src / "typical-residential-floors-realistic-plan.png").convert("RGB"))
+
+
+def unit_plans(plan: Image.Image) -> None:
+    """Cut each home out of the typical plan along its outline, enlarged for the unit view."""
+    data = json.loads((ROOT / "content" / "unit-outlines.json").read_text(encoding="utf-8"))
+    if plan.size != tuple(data["plan"]):
+        raise ValueError(f"The typical plan is {plan.size}; content/unit-outlines.json was traced at {data['plan']}")
+    scale, soften = 3, 4
+    for home, shape in data["homes"].items():
+        points = [tuple(p) for p in shape["outline"]]
+        xs, ys = zip(*points)
+        box = (min(xs), min(ys), max(xs) + 1, max(ys) + 1)
+        size = ((box[2] - box[0]) * scale, (box[3] - box[1]) * scale)
+        image = plan.crop(box).resize(size, Image.LANCZOS).filter(ImageFilter.UnsharpMask(radius=2.4, percent=90, threshold=2))
+        # The cut-out is drawn oversize and scaled down, for smooth edges.
+        mask = Image.new("L", (size[0] * soften, size[1] * soften), 0)
+        k = scale * soften
+        ImageDraw.Draw(mask).polygon([((x - box[0]) * k, (y - box[1]) * k) for x, y in points], fill=255)
+        image.putalpha(mask.resize(size, Image.LANCZOS))
+        save_webp(image, out("assets", "plans", "units", f"unit-{home}.webp"), quality=86)
 
 
 def films(src: Path) -> None:

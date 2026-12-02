@@ -30,14 +30,14 @@ npm run build    # every page prerenders as static HTML
 | `/` | Title card; Enter opens the menu | Hill Galaxy wordmark (`scripts/trace_logos.py`) |
 | `/about-us` | Legacy figures, projects map, landmark projects | `content/about.ts` |
 | `/galaxy-life` | Six chapters with drawn type art | `content/galaxy-life.ts`, `scripts/make_type_art.py` |
-| `/tower` | 360° orbit, Day / Evening / Night | `public/orbit` frames; night is graded from the evening set |
+| `/tower` | 360° orbit, Day / Evening / Night; a change of light washes down the tower, over the ground and up the sky | `public/orbit` frames and mattes; night is graded from the evening set |
 | `/residences` | Visual selection on the elevation, unit finder | `content/residences.ts` (sample units) |
-| `/layouts` | Podium and amenities floor plans with a key | `content/layouts.ts` |
-| `/floor-plans` | Plans by floor, homes, room sizes, 1 BHK in 3D | `content/project.ts` |
+| `/layouts` | Podium and amenities floor plans with a key; a click zooms to the spot | `content/layouts.ts` |
+| `/floor-plans` | Plans by floor; point at a home to outline it, click for its unit plan; 1 BHK in 3D | `content/project.ts`, `content/unit-outlines.json` |
 | `/specifications` | Four categories | `content/specifications.ts` |
 | `/amenities` | Amenities in groups, auto-advancing | `content/amenities.ts` |
 | `/views` | 360° aerial panoramas | placeholder tiles |
-| `/location` | Live map (OpenFreeMap) with the tower in 3D | `content/location.ts` |
+| `/location` | Live map (OpenFreeMap) with the tower's 3D model | `content/location.ts`, `public/models/tower.glb` |
 | `/gallery` | Carousel of renders and amenities | `content/renders.ts` |
 | `/films` | Walkthrough, drone view, short film | `public/film` |
 | `/e-brochure` | Page by page, PDF download | `public/brochure` |
@@ -48,9 +48,11 @@ Client source files live outside the repo in `../Inputes`.
 
 ```bash
 node scripts/process-renders.mjs      # orbit frames -> public/orbit, stills -> assets/renders
+node scripts/build-orbit-mattes.mjs   # tower masks for the change of light -> public/orbit/matte (new renders need a new scripts/orbit-camera.json)
 python scripts/process_inputs.py      # logos, brochure, amenities, plans, films (Pillow, PyMuPDF, ffmpeg)
 python scripts/trace_logos.py components/brand/logo-paths.ts   # logos -> SVG paths (potracer)
 python scripts/make_type_art.py       # chapter type art from the display font (fontTools)
+node scripts/build-tower-model.mjs    # ELEVATION 02.glb -> public/models/tower.glb (levelled, real metres, 648 MB -> 1 MB)
 node scripts/fetch-routes.mjs         # map routes along OpenStreetMap roads -> content/routes.ts
 ```
 

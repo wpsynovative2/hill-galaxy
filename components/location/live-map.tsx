@@ -4,21 +4,34 @@ import { useEffect, useRef } from "react";
 import { places, site } from "@/content/location";
 import { routes } from "@/content/routes";
 import { prefersReducedMotion } from "@/lib/gsap";
+import { towerLayer } from "./tower-layer";
 
 /*
  * The live map: OpenFreeMap's Positron, recoloured to the site's cream and
- * plum, with the tower standing at the site in 3D and a pin for each place.
+ * plum, with the tower's model standing at the site and a pin for each place.
  * A chosen place draws its route along the roads (content/routes.ts).
  */
 const STYLE = "https://tiles.openfreemap.org/styles/positron";
-const TOWER_HEIGHT = 85; // metres, 26 storeys above a podium
-const VIEW_3D = { pitch: 58, bearing: -24, zoom: 14.4 };
+const TOWER_HEIGHT = 89; // metres, the model's height
+const TOWER_FACING = 90; // the front is the plan's bottom edge: east, by the compass on the brochure's typical floor plan
+// TODO(client): the plot boundary. The tower is set back north of the road at the site pin.
+const TOWER_SETBACK = { heading: 10, metres: 24 };
+const VIEW_3D = { pitch: 58, bearing: -24, zoom: 16.6 };
 const VIEW_2D = { pitch: 0, bearing: 0, zoom: 13.6 };
 
-/** A footprint about 32 x 26 m around the site point. */
+/** Where the middle of the podium stands, set back from the pin. */
+function towerPoint([lng, lat]: [number, number]): [number, number] {
+  const heading = (TOWER_SETBACK.heading * Math.PI) / 180;
+  return [
+    lng + (TOWER_SETBACK.metres * Math.sin(heading)) / (111_320 * Math.cos((lat * Math.PI) / 180)),
+    lat + (TOWER_SETBACK.metres * Math.cos(heading)) / 111_320,
+  ];
+}
+
+/** A footprint about 20 x 28 m around the tower's point. */
 function towerFootprint([lng, lat]: [number, number]) {
-  const dLat = 13 / 111_320;
-  const dLng = 16 / (111_320 * Math.cos((lat * Math.PI) / 180));
+  const dLat = 14 / 111_320;
+  const dLng = 10 / (111_320 * Math.cos((lat * Math.PI) / 180));
   return {
     type: "Feature" as const,
     properties: {},
@@ -84,8 +97,10 @@ export default function LiveMap({ mode, active, onPick, panelWidth }: Props) {
       maxPitch: 75,
       attributionControl: { compact: true },
       cooperativeGestures: false,
+      canvasContextAttributes: { antialias: true },
     });
     map.current = m;
+    const tower = towerPoint(site.lngLat);
     m.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "bottom-left");
 
     m.on("load", () => {
@@ -110,13 +125,28 @@ export default function LiveMap({ mode, active, onPick, panelWidth }: Props) {
       m.addSource("hg-route", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
       m.addLayer({ id: "hg-route-halo", type: "line", source: "hg-route", layout: round, paint: { "line-color": "#fbf8ec", "line-width": 7, "line-opacity": 0.8 } });
       m.addLayer({ id: "hg-route", type: "line", source: "hg-route", layout: round, paint: { "line-color": "#4e373c", "line-width": 3 } });
-      m.addSource("hg-tower", { type: "geojson", data: towerFootprint(site.lngLat) });
-      m.addLayer({
-        id: "hg-tower",
-        type: "fill-extrusion",
-        source: "hg-tower",
-        paint: { "fill-extrusion-color": "#c49a6c", "fill-extrusion-height": TOWER_HEIGHT, "fill-extrusion-base": 0, "fill-extrusion-opacity": 0.95 },
-      });
+      m.addLayer(
+        towerLayer({
+          id: "hg-tower",
+          lngLat: tower,
+          facing: TOWER_FACING,
+          height: TOWER_HEIGHT,
+          // The label keeps to the tower's top as the map moves.
+          onTop: ({ x, y }) => {
+            const foot = m.project(tower);
+            siteMarker.setOffset([x - foot.x, y - foot.y]);
+          },
+          onError: () => {
+            m.addSource("hg-tower-block", { type: "geojson", data: towerFootprint(tower) });
+            m.addLayer({
+              id: "hg-tower-block",
+              type: "fill-extrusion",
+              source: "hg-tower-block",
+              paint: { "fill-extrusion-color": "#c49a6c", "fill-extrusion-height": TOWER_HEIGHT, "fill-extrusion-base": 0, "fill-extrusion-opacity": 0.95 },
+            });
+          },
+        }),
+      );
       ready.current = true;
       m.fire("hg-ready");
     });
@@ -124,11 +154,10 @@ export default function LiveMap({ mode, active, onPick, panelWidth }: Props) {
     // The site's label, standing above the tower.
     const label = document.createElement("div");
     label.className = "map-site";
-    label.append(
-      span("Hill Galaxy", "font-family:var(--font-display);font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase;line-height:1"),
-      span("Phase II", "font-size:.55rem;letter-spacing:.3em;text-transform:uppercase;opacity:.8"),
-    );
-    new maplibregl.Marker({ element: label, anchor: "bottom", opacityWhenCovered: "1" }).setLngLat(site.lngLat).addTo(m);
+    const name = span("Hill ", "", "map-site-name");
+    name.append(span("Galaxy"));
+    label.append(name, span("Phase II", "", "map-site-phase"));
+    const siteMarker = new maplibregl.Marker({ element: label, anchor: "bottom", opacityWhenCovered: "1" }).setLngLat(tower).addTo(m);
     // Where the chosen route sets out, shown while one is drawn.
     start.current = new maplibregl.Marker({ element: span("", "", "map-route-start"), opacityWhenCovered: "1" }).setLngLat(site.lngLat);
 
@@ -187,7 +216,7 @@ export default function LiveMap({ mode, active, onPick, panelWidth }: Props) {
       const bounds = path.reduce((b, c) => b.extend(c), new maplibregl.LngLatBounds(path[0], path[0]));
       m.fitBounds(bounds, {
         padding: { top: 140, bottom: 120, left: 120, right: panelWidth + 80 },
-        maxZoom: 15.5,
+        maxZoom: 17,
         pitch: mode === "3d" ? 45 : 0,
         duration: prefersReducedMotion() ? 0 : 1400,
       });

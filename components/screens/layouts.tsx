@@ -9,6 +9,15 @@ export function LayoutsScreen() {
   const { go } = useExperience();
   const view = layoutById(useView());
   const [hover, setHover] = useState<number | null>(null);
+  const [picked, setPicked] = useState<number | null>(null);
+  const toggle = (id: number) => setPicked((p) => (p === id ? null : id));
+
+  // Another layout starts whole.
+  const [shownFor, setShownFor] = useState(view.id);
+  if (shownFor !== view.id) {
+    setShownFor(view.id);
+    setPicked(null);
+  }
   const items = view.groups.flatMap((g) => g.items);
 
   return (
@@ -34,12 +43,16 @@ export function LayoutsScreen() {
           frame="bg-[#fbf8ec]"
           image={view.image}
           alt={view.alt}
+          focus={picked === null ? null : String(picked)}
+          onFocusEnd={() => setPicked(null)}
           markers={items.map((it) => ({
             id: String(it.id),
             x: it.x,
             y: it.y,
-            active: hover === it.id,
+            active: hover === it.id || picked === it.id,
             label: it.id,
+            tag: it.name,
+            onClick: () => toggle(it.id),
             onHover: (on) => setHover(on ? it.id : null),
           }))}
         />
@@ -62,10 +75,12 @@ export function LayoutsScreen() {
                     onPointerEnter={() => setHover(it.id)}
                     onFocus={() => setHover(it.id)}
                     onBlur={() => setHover(null)}
-                    className={`flex w-full items-center gap-4 py-2 text-left text-[0.95rem] transition-colors duration-300 ${hover === it.id ? "text-gold-200" : ""}`}
+                    onClick={() => toggle(it.id)}
+                    aria-pressed={picked === it.id}
+                    className={`-mx-2 flex w-[calc(100%+1rem)] items-center gap-4 rounded-[3px] px-2 py-2 text-left text-[0.95rem] transition-colors duration-300 ${picked === it.id ? "bg-gold-500 text-espresso" : hover === it.id ? "bg-plum-800 text-gold-200" : ""}`}
                   >
                     <span
-                      className={`num grid size-7 shrink-0 place-items-center rounded-full border text-[0.72rem] transition-colors duration-300 ${hover === it.id ? "border-gold-400 bg-gold-500 text-espresso" : "border-ivory/50"}`}
+                      className={`num grid size-7 shrink-0 place-items-center rounded-full border text-[0.72rem] transition-colors duration-300 ${picked === it.id ? "border-espresso/60" : hover === it.id ? "border-gold-400 bg-gold-500 text-espresso" : "border-ivory/50"}`}
                     >
                       {it.id}
                     </span>

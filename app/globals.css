@@ -842,16 +842,35 @@ html {
   pointer-events: none;
 }
 .map-site {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.45rem 0.9rem 0.45rem 0.6rem;
+  display: grid;
+  justify-items: center;
+  gap: 0.32rem;
+  padding: 0.55rem 0.95rem 0.5rem;
   border: 1px solid color-mix(in oklab, var(--color-gold-500) 45%, transparent);
   border-radius: 0.5rem;
   background: color-mix(in oklab, var(--color-cream-50) 94%, transparent);
   box-shadow: 0 10px 24px -12px rgb(61 42 47 / 55%);
   color: var(--color-plum-800);
   translate: 0 -1.6rem;
+}
+.map-site-name {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.map-site-name span {
+  color: var(--color-gold-700);
+}
+.map-site-phase {
+  font-size: 0.55rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  line-height: 1;
+  text-transform: uppercase;
+  margin-right: -0.3em;
 }
 .map-site::after {
   content: "";

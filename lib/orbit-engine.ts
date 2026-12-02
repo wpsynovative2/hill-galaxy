@@ -1,4 +1,4 @@
-import { framePath, ORBIT, type OrbitSet } from "@/content/orbit";
+import { framePath, ORBIT, type OrbitLayer } from "@/content/orbit";
 import { prefersReducedMotion } from "./gsap";
 import { sceneState } from "./scene";
 
@@ -16,8 +16,8 @@ export const TUNING = {
   friction: 3.5,
   maxSpin: 90,
   minSpin: 0.6,
-  /** Seconds for a change of light: a base, plus this much per full swing. */
-  lightSeconds: [1.4, 0.8] as const,
+  /** Seconds for a change of light, whichever way it goes. */
+  lightSeconds: 2,
 };
 
 export const wrap = (n: number, m: number) => ((n % m) + m) % m;
@@ -58,7 +58,7 @@ export class FrameCache {
     return () => void this.listeners.delete(fn);
   }
 
-  load(set: OrbitSet, i: number, priority: RequestPriority = "high") {
+  load(set: OrbitLayer, i: number, priority: RequestPriority = "high") {
     const key = `${set}:${i}`;
     const blob = this.blobs.get(key);
     if (blob) return Promise.resolve(blob);
@@ -76,12 +76,12 @@ export class FrameCache {
     return pending;
   }
 
-  peek(set: OrbitSet, i: number) {
+  peek(set: OrbitLayer, i: number) {
     return this.bitmaps.get(`${set}:${i}`);
   }
 
   /** Make sure a frame is decoded, or on its way. */
-  ensure(set: OrbitSet, i: number) {
+  ensure(set: OrbitLayer, i: number) {
     const key = `${set}:${i}`;
     const bmp = this.bitmaps.get(key);
     if (bmp) {
@@ -103,12 +103,12 @@ export class FrameCache {
       .finally(() => this.decoding.delete(key));
   }
 
-  pin(set: OrbitSet, i: number) {
+  pin(set: OrbitLayer, i: number) {
     const key = `${set}:${i}`;
     this.pinned.set(key, (this.pinned.get(key) ?? 0) + 1);
   }
 
-  unpin(set: OrbitSet, i: number) {
+  unpin(set: OrbitLayer, i: number) {
     const key = `${set}:${i}`;
     const n = (this.pinned.get(key) ?? 0) - 1;
     if (n > 0) this.pinned.set(key, n);
@@ -116,7 +116,7 @@ export class FrameCache {
   }
 
   /** Fetch every frame of these sets, nearest first, a few at a time. */
-  async preload(sets: OrbitSet[], from: number, workers: number, onProgress: (done: number, total: number) => void, paused: () => boolean) {
+  async preload(sets: OrbitLayer[], from: number, workers: number, onProgress: (done: number, total: number) => void, paused: () => boolean) {
     const order: number[] = [];
     const seen = new Set<number>();
     for (let d = 0; d <= ORBIT.frames / 2; d++)
@@ -354,7 +354,7 @@ export function orbitEngine() {
     e.progressListeners.forEach((fn) => fn(e.progress));
   };
   if (saveData()) report(1, 1);
-  else void cache.preload(["day", "evening"], e.frame, 3, report, () => e.views === 0);
+  else void cache.preload(["day", "evening", "matte"], e.frame, 3, report, () => e.views === 0);
   return e;
 }
 
