@@ -16,7 +16,7 @@ export function HomeScreen() {
         <span
           data-reveal="fade"
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 rounded-[1.25rem] border border-gold-300/70 bg-[linear-gradient(115deg,rgba(255,250,240,.95)_0%,rgba(246,232,206,.93)_38%,rgba(255,248,236,.96)_52%,rgba(232,208,166,.92)_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,.8),inset_0_-12px_30px_-18px_rgba(150,105,55,.35),0_30px_60px_-32px_rgba(18,10,8,.7)] backdrop-blur-md"
+          className="pointer-events-none absolute inset-0 rounded-[1.25rem] border border-gold-300/70 bg-[linear-gradient(115deg,color-mix(in_srgb,var(--color-cream-50)_95%,transparent)_0%,color-mix(in_srgb,var(--color-gold-100)_93%,transparent)_38%,color-mix(in_srgb,var(--color-cream-50)_96%,transparent)_52%,color-mix(in_srgb,var(--color-gold-200)_92%,transparent)_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,.8),inset_0_-12px_30px_-18px_color-mix(in_srgb,var(--color-gold-600)_35%,transparent),0_30px_60px_-32px_color-mix(in_srgb,var(--color-ink)_70%,transparent)] backdrop-blur-md"
         />
         <span className="relative block px-[clamp(1.5rem,4vw,3.5rem)] py-[clamp(1.1rem,3vw,2.4rem)] short:py-3">
           <HillGalaxyLogo colour drawable data-reveal="draw" className="block h-auto w-full" />

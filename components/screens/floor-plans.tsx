@@ -202,7 +202,7 @@ export function FloorPlansScreen() {
               <p className="eyebrow mb-2.5 shrink-0">Room schedule</p>
               <dl className="split:min-h-0 split:flex-1 split:overflow-y-auto split:overscroll-contain" data-own-gesture="">
                 {chosen.rooms.map((r, i) => (
-                  <div key={i} className="flex items-baseline justify-between gap-4 rounded-[3px] px-3 py-2 odd:bg-plum-800/7">
+                  <div key={i} className="flex items-baseline justify-between gap-4 rounded-[3px] px-3 py-2 odd:bg-navy-800/7">
                     <dt className="text-[0.66rem] font-medium tracking-[0.16em] text-fg uppercase">{r.name}</dt>
                     <dd className="num text-[0.85rem] text-fg">{r.size}</dd>
                   </div>
@@ -251,7 +251,7 @@ export function FloorPlansScreen() {
                 overlay={
                   <svg viewBox={unit.box.join(" ")} className="pointer-events-none absolute inset-0 size-full" aria-hidden="true">
                     {roomSizes(chosen).map(({ x, y, size, small }) => (
-                      <text key={`${x},${y}`} x={x} y={y + (small ? 13 : 15.5)} textAnchor="middle" fontSize={small ? 6.6 : 7.8} fontWeight="500" className="fill-espresso">
+                      <text key={`${x},${y}`} x={x} y={y + (small ? 13 : 15.5)} textAnchor="middle" fontSize={small ? 6.6 : 7.8} fontWeight="500" className="fill-midnight">
                         {size}
                       </text>
                     ))}
@@ -308,7 +308,7 @@ export function FloorPlansScreen() {
               }))}
             />
           ) : (
-            <div className="relative min-h-0 flex-1 overflow-hidden rounded-sm bg-cream-50 shadow-[0_30px_60px_-36px_rgba(61,42,47,.55)]">
+            <div className="relative min-h-0 flex-1 overflow-hidden rounded-sm bg-cream-50 shadow-[0_30px_60px_-36px_color-mix(in_srgb,var(--color-navy-800)_55%,transparent)]">
               <Image src={isometric.image} alt={isometric.alt} fill sizes="(min-width: 64rem) 70vw, 100vw" className="object-contain p-[clamp(0.5rem,2vw,1.5rem)]" />
             </div>
           )}
@@ -326,7 +326,7 @@ function KeyPlan({ plan, points, className = "" }: { plan: StaticImageData; poin
         <image href={plan.src} width={planSize[0]} height={planSize[1]} opacity="0.55" />
         <polygon points={points} className="fill-gold-500/75 stroke-gold-700" strokeWidth="6" />
       </svg>
-      <span className="flex items-center gap-1 text-[0.6rem] font-medium text-plum-800" aria-label="North is to the right">
+      <span className="flex items-center gap-1 text-[0.6rem] font-medium text-navy-800" aria-label="North is to the right">
         <ArrowLong className="w-6 fill-none stroke-current" />N
       </span>
     </div>
@@ -336,19 +336,19 @@ function KeyPlan({ plan, points, className = "" }: { plan: StaticImageData; poin
 /** One home as a sheet: its plan, its areas and where it is on the floor. */
 function UnitSheet({ title, image, plan, points, rows }: { title: string; image: StaticImageData; plan: StaticImageData; points: string; rows: [string, string][] }) {
   return (
-    <div className="flex min-h-0 flex-1 flex-col rounded-sm bg-cream-50 p-[clamp(0.6rem,1.4vw,1.1rem)] shadow-[0_30px_60px_-36px_rgba(61,42,47,.55)]">
-      <div className="flex min-h-0 flex-1 flex-col gap-3 border-2 border-plum-900 p-[clamp(0.75rem,1.4vw,1.25rem)]">
-        <p className="shrink-0 text-[0.85rem] font-medium tracking-[0.08em] text-plum-900 uppercase">{title}</p>
+    <div className="flex min-h-0 flex-1 flex-col rounded-sm bg-cream-50 p-[clamp(0.6rem,1.4vw,1.1rem)] shadow-[0_30px_60px_-36px_color-mix(in_srgb,var(--color-navy-800)_55%,transparent)]">
+      <div className="flex min-h-0 flex-1 flex-col gap-3 border-2 border-navy-900 p-[clamp(0.75rem,1.4vw,1.25rem)]">
+        <p className="shrink-0 text-[0.85rem] font-medium tracking-[0.08em] text-navy-900 uppercase">{title}</p>
         <div className="relative min-h-[14rem] flex-1">
           <Image src={image} alt={`${title}, plan`} fill sizes="(min-width: 64rem) 60vw, 100vw" className="object-contain" />
         </div>
         <div className="flex shrink-0 flex-wrap items-end justify-between gap-4">
-          <table className="border-collapse text-left text-[0.68rem] text-plum-900">
+          <table className="border-collapse text-left text-[0.68rem] text-navy-900">
             <tbody>
               {rows.map(([label, value]) => (
                 <tr key={label}>
-                  <th className="border border-plum-900/50 px-2.5 py-1 font-medium">{label}</th>
-                  <td className="num max-w-[22rem] border border-plum-900/50 px-2.5 py-1">{value}</td>
+                  <th className="border border-navy-900/50 px-2.5 py-1 font-medium">{label}</th>
+                  <td className="num max-w-[22rem] border border-navy-900/50 px-2.5 py-1">{value}</td>
                 </tr>
               ))}
             </tbody>

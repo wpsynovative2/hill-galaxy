@@ -95,7 +95,7 @@ export default function Experience() {
 
   return (
     <ExperienceContext value={api}>
-      <main className="fixed inset-0 overflow-hidden bg-espresso">
+      <main className="fixed inset-0 overflow-hidden bg-midnight">
         <SilkBackground quality={lowPower ? "low" : "high"} />
         <div className={`page-frame transition-opacity duration-700 ${gated ? "opacity-0" : "opacity-100"}`} inert={gated} aria-hidden={gated || undefined}>
           <div className={`absolute inset-0 transition-opacity duration-700 ${menuOpen ? "opacity-0" : "opacity-100"}`} inert={menuOpen}>

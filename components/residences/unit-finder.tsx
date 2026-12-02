@@ -231,7 +231,7 @@ function PlanCard({ home, homes, onView, onHomes }: { home: string; homes: Unit[
             className="object-contain"
           />
         </div>
-        <span className="absolute top-3 left-3 rounded-full bg-gold-500 px-2.5 py-1 text-[0.55rem] font-medium tracking-[0.2em] text-espresso uppercase">
+        <span className="absolute top-3 left-3 rounded-full bg-gold-500 px-2.5 py-1 text-[0.55rem] font-medium tracking-[0.2em] text-midnight uppercase">
           Typical floor
         </span>
       </div>

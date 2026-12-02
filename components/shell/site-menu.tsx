@@ -140,7 +140,7 @@ export function SiteMenu({ open, currentId, currentView, onClose, onNavigate }: 
       className="invisible absolute inset-0 z-50 [--menu-picture:62%] xl:[--menu-picture:64%]"
       data-tone="dark"
     >
-      <div className="menu-curtain absolute inset-0 overflow-hidden bg-[radial-gradient(ellipse_90%_80%_at_18%_22%,#5a4046_0%,#3d2a2f_45%,#21161a_100%)]">
+      <div className="menu-curtain absolute inset-0 overflow-hidden bg-[radial-gradient(ellipse_90%_80%_at_18%_22%,var(--color-navy-700)_0%,var(--color-navy-800)_45%,var(--color-navy-950)_100%)]">
         <RrMark className="pointer-events-none absolute -right-[8vmin] -bottom-[14vmin] h-[70vmin] w-auto text-gold-500/[0.06] lg:hidden" />
       </div>
 
@@ -150,7 +150,7 @@ export function SiteMenu({ open, currentId, currentView, onClose, onNavigate }: 
           return p.previewLogo ? (
             <div
               key={p.key}
-              className={`${layer} grid place-items-center bg-[radial-gradient(ellipse_70%_60%_at_55%_42%,#5f444a,#3a272c_55%,#1f1417)] pb-[18vh] text-ivory`}
+              className={`${layer} grid place-items-center bg-[radial-gradient(ellipse_70%_60%_at_55%_42%,var(--color-navy-700),var(--color-navy-800)_55%,var(--color-midnight))] pb-[18vh] text-ivory`}
             >
               <RrLogo className="h-auto w-[min(48%,34rem)]" />
             </div>
@@ -159,7 +159,7 @@ export function SiteMenu({ open, currentId, currentView, onClose, onNavigate }: 
             <img key={p.key} src={p.preview} alt="" loading="lazy" className={`${layer} object-cover`} />
           );
         })}
-        <div className="absolute inset-0 bg-linear-to-r from-[#35252a] via-[#35252a]/25 to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-r from-navy-900 via-navy-900/25 to-transparent" />
         {shown.previewNote && (
           <p
             key={`note-${shown.key}`}
@@ -193,14 +193,14 @@ export function SiteMenu({ open, currentId, currentView, onClose, onNavigate }: 
               onClick={() => onNavigate("/")}
               aria-label="Home"
               aria-current={currentId === "home" ? "page" : undefined}
-              className="group grid size-11 shrink-0 place-items-center rounded-full border border-ivory/40 text-ivory transition-colors duration-500 hover:border-gold-400 hover:bg-gold-500 hover:text-espresso focus-visible:border-gold-400 focus-visible:bg-gold-500 focus-visible:text-espresso aria-[current=page]:border-gold-400 aria-[current=page]:text-gold-300"
+              className="group grid size-11 shrink-0 place-items-center rounded-full border border-ivory/40 text-ivory transition-colors duration-500 hover:border-gold-400 hover:bg-gold-500 hover:text-midnight focus-visible:border-gold-400 focus-visible:bg-gold-500 focus-visible:text-midnight aria-[current=page]:border-gold-400 aria-[current=page]:text-gold-300"
             >
               <HomeIcon className="size-[1.1rem] fill-none stroke-current" />
             </button>
           </div>
           <button type="button" onClick={onClose} className="group ml-auto flex min-h-11 shrink-0 items-center gap-4 rounded-full py-2 pr-1 pl-4 text-ivory">
             <span className="text-[0.7rem] font-medium tracking-[0.3em] uppercase group-hover:text-gold-300 max-[23rem]:sr-only">Close</span>
-            <span className="grid size-11 place-items-center rounded-full border border-ivory/50 bg-ink/30 transition-colors duration-500 group-hover:border-gold-400 group-hover:bg-gold-500 group-hover:text-espresso">
+            <span className="grid size-11 place-items-center rounded-full border border-ivory/50 bg-ink/30 transition-colors duration-500 group-hover:border-gold-400 group-hover:bg-gold-500 group-hover:text-midnight">
               <CloseIcon className="size-3.5 fill-none stroke-current" />
             </span>
           </button>
@@ -263,7 +263,7 @@ export function SiteMenu({ open, currentId, currentView, onClose, onNavigate }: 
                             onClick={() => onNavigate(s.path)}
                             onPointerEnter={(e) => e.pointerType !== "touch" && hover(i, s.id)}
                             onFocus={() => hover(i, s.id)}
-                            className={`chip px-3! tracking-[0.14em]! whitespace-nowrap ${hovered && hoverSub === s.id ? "border-gold-300! text-gold-200!" : ""} aria-[current=page]:border-gold-500! aria-[current=page]:bg-gold-500! aria-[current=page]:text-espresso!`}
+                            className={`chip px-3! tracking-[0.14em]! whitespace-nowrap ${hovered && hoverSub === s.id ? "border-gold-300! text-gold-200!" : ""} aria-[current=page]:border-gold-500! aria-[current=page]:bg-gold-500! aria-[current=page]:text-midnight!`}
                           >
                             {s.short}
                           </button>

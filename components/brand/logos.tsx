@@ -11,8 +11,8 @@ const box = (v: readonly number[]) => v.join(" ");
  * rather than the current text colour.
  */
 export function HillGalaxyLogo({ title, drawable = false, colour = false, className = "", ...rest }: SvgProps & { drawable?: boolean; colour?: boolean }) {
-  const ink = colour ? "#3d2a2f" : "currentColor";
-  const accent = colour ? "#a67c50" : "currentColor";
+  const ink = colour ? "var(--color-navy-800)" : "currentColor";
+  const accent = colour ? "var(--color-gold-600)" : "currentColor";
   const glyph = (fill: string) =>
     drawable
       ? { "data-draw": "fill", fill, stroke: fill, strokeOpacity: 0, strokeWidth: 1.25, vectorEffect: "non-scaling-stroke" as const }
@@ -47,7 +47,7 @@ export function RrLogo({ title = "RR Builders", className = "", ...rest }: SvgPr
         <path key={`m${i}`} d={d} fillRule="evenodd" className="fill-current tone-light:fill-gold-700" />
       ))}
       {rrBuilders.word.map((d, i) => (
-        <path key={`w${i}`} d={d} fillRule="evenodd" className="fill-current tone-light:fill-plum-800" />
+        <path key={`w${i}`} d={d} fillRule="evenodd" className="fill-current tone-light:fill-navy-800" />
       ))}
     </svg>
   );

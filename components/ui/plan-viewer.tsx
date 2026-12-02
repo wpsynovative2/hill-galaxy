@@ -118,7 +118,7 @@ export function PlanViewer({
       <div
         ref={box}
         data-own-gesture=""
-        className={`relative min-h-0 flex-1 overflow-hidden rounded-sm shadow-[0_30px_60px_-36px_rgba(61,42,47,.55)] ${frame} ${scale > 1 ? "cursor-grab active:cursor-grabbing" : ""}`}
+        className={`relative min-h-0 flex-1 overflow-hidden rounded-sm shadow-[0_30px_60px_-36px_color-mix(in_srgb,var(--color-navy-800)_55%,transparent)] ${frame} ${scale > 1 ? "cursor-grab active:cursor-grabbing" : ""}`}
         // A drag that ends on a marker or home is not a click on it.
         onClickCapture={(e) => {
           if (dragged.current) e.stopPropagation();
@@ -164,14 +164,14 @@ export function PlanViewer({
                   onPointerLeave={() => m.onHover?.(false)}
                   onFocus={() => m.onHover?.(true)}
                   onBlur={() => m.onHover?.(false)}
-                  className={`absolute ${m.active ? "z-10" : ""} rounded-full px-2.5 py-1 text-[0.62rem] font-medium tracking-[0.14em] whitespace-nowrap uppercase shadow-[0_6px_14px_-6px_rgba(33,22,26,.6)] transition-colors duration-300 ${m.active ? "bg-gold-500 text-espresso" : "bg-plum-800 text-ivory hover:bg-gold-500 hover:text-espresso"}`}
+                  className={`absolute ${m.active ? "z-10" : ""} rounded-full px-2.5 py-1 text-[0.62rem] font-medium tracking-[0.14em] whitespace-nowrap uppercase shadow-[0_6px_14px_-6px_color-mix(in_srgb,var(--color-navy-950)_60%,transparent)] transition-colors duration-300 ${m.active ? "bg-gold-500 text-midnight" : "bg-navy-800 text-ivory hover:bg-gold-500 hover:text-midnight"}`}
                   style={{ left: `${m.x}%`, top: `${m.y}%`, transform: `translate(-50%, -50%) scale(${1 / scale})` }}
                 >
                   {m.label}
                   {m.tag && (
                     <span
                       aria-hidden="true"
-                      className={`pointer-events-none absolute bottom-[calc(100%+0.4rem)] left-1/2 -translate-x-1/2 rounded-[3px] bg-plum-900 px-2.5 py-1.5 text-[0.68rem] tracking-[0.02em] text-ivory normal-case transition-opacity duration-300 ${m.active ? "opacity-100" : "opacity-0"}`}
+                      className={`pointer-events-none absolute bottom-[calc(100%+0.4rem)] left-1/2 -translate-x-1/2 rounded-[3px] bg-navy-900 px-2.5 py-1.5 text-[0.68rem] tracking-[0.02em] text-ivory normal-case transition-opacity duration-300 ${m.active ? "opacity-100" : "opacity-0"}`}
                     >
                       {m.tag}
                     </span>

@@ -196,7 +196,7 @@ function Frame() {
       aria-hidden="true"
       className="pointer-events-none absolute inset-x-[clamp(0.75rem,2.6vw,2.75rem)] top-[calc(var(--header-h)+0.25rem)] bottom-[clamp(4.5rem,11vh,6.75rem)] short:bottom-16"
     >
-      <div className="absolute inset-0 rounded-[2px] bg-[linear-gradient(180deg,rgba(52,31,30,.96),rgba(62,38,40,.93)_55%,rgba(64,40,42,.72))] shadow-[0_30px_80px_-40px_rgba(40,22,14,.8)]" />
+      <div className="absolute inset-0 rounded-[2px] bg-[linear-gradient(180deg,color-mix(in_srgb,var(--color-navy-950)_96%,transparent),color-mix(in_srgb,var(--color-navy-900)_93%,transparent)_55%,color-mix(in_srgb,var(--color-navy-900)_72%,transparent))] shadow-[0_30px_80px_-40px_color-mix(in_srgb,var(--color-ink)_80%,transparent)]" />
       <div className="absolute inset-0 rounded-[2px] border border-gold-300/55" />
       <div className="absolute -inset-[clamp(0.3rem,0.6vw,0.55rem)] rounded-[3px] border border-gold-100/30" />
     </div>
@@ -257,7 +257,7 @@ function LandmarkChapter({ active }: { active: boolean }) {
       <div className="page page-scroll grid [align-content:safe_center] items-center gap-y-16 text-ivory sm:pr-[calc(var(--gutter)+4rem)] md:grid-cols-2 short:gap-y-6">
         <h2
           data-ch="lines"
-          className="mx-auto max-w-[30ch] text-center text-[clamp(0.8rem,1.15vw,1.15rem)] leading-[2.2] font-medium tracking-[0.24em] uppercase drop-shadow-[0_1px_12px_rgba(90,60,30,.35)]"
+          className="mx-auto max-w-[30ch] text-center text-[clamp(0.8rem,1.15vw,1.15rem)] leading-[2.2] font-medium tracking-[0.24em] uppercase drop-shadow-[0_1px_12px_color-mix(in_srgb,var(--color-gold-800)_35%,transparent)]"
         >
           {galaxyLife.landmark.line}
         </h2>
@@ -265,7 +265,7 @@ function LandmarkChapter({ active }: { active: boolean }) {
           <p className="mb-4 pl-[0.9em] text-[0.6rem] tracking-[0.9em] text-ivory/85 uppercase short:mb-3">Presenting</p>
           <HillGalaxyLogo
             title="Hill Galaxy Phase 2"
-            className="h-auto w-[min(100%,clamp(12rem,20vw,21rem))] text-ivory drop-shadow-[0_1px_16px_rgba(90,60,30,.35)]"
+            className="h-auto w-[min(100%,clamp(12rem,20vw,21rem))] text-ivory drop-shadow-[0_1px_16px_color-mix(in_srgb,var(--color-gold-800)_35%,transparent)]"
           />
         </div>
       </div>
@@ -280,7 +280,7 @@ function Glyph() {
       aria-hidden="true"
       className="pointer-events-none absolute top-1/2 left-[-1vw] -translate-y-1/2 select-none max-md:left-1/2 max-md:-translate-x-1/2 max-md:opacity-50"
     >
-      <TypeArtSvg art={glyph} data-ch="glyph" className="block h-[clamp(18rem,min(58vw,80vh),64rem)] w-auto text-[#5a4046]/45" />
+      <TypeArtSvg art={glyph} data-ch="glyph" className="block h-[clamp(18rem,min(58vw,80vh),64rem)] w-auto text-navy-700/60" />
     </div>
   );
 }
@@ -293,7 +293,7 @@ function HomebuyersChapter({ active }: { active: boolean }) {
       <div className="page page-scroll grid [align-content:safe_center] items-center gap-10 pb-[clamp(5rem,12vh,7.5rem)] sm:pr-[calc(var(--gutter)+4rem)] md:grid-cols-2 md:gap-[6vw] short:pb-16">
         <h2
           data-ch="lines"
-          className="display text-center text-[clamp(1.8rem,min(3.4vw,6.6vh),3.8rem)] leading-[1.16] text-gold-300 drop-shadow-[0_2px_18px_rgba(33,22,26,.55)]"
+          className="display text-center text-[clamp(1.8rem,min(3.4vw,6.6vh),3.8rem)] leading-[1.16] text-gold-300 drop-shadow-[0_2px_18px_color-mix(in_srgb,var(--color-navy-950)_55%,transparent)]"
         >
           {title[0]}
           <br />
@@ -332,7 +332,7 @@ function DesiredChapter({ active }: { active: boolean }) {
       <div className="page page-scroll grid [align-content:safe_center] items-center gap-x-[6vw] gap-y-10 pb-[clamp(5rem,12vh,7.5rem)] max-sm:gap-y-5 sm:pr-[calc(var(--gutter)+4rem)] lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] short:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] short:gap-y-4 short:pb-16">
         <h2
           data-ch="lines"
-          className="display text-center text-[clamp(1.7rem,min(3.1vw,6vh),3.4rem)] leading-[1.16] text-gold-300 drop-shadow-[0_2px_18px_rgba(33,22,26,.55)] short:text-[clamp(1.2rem,4.4vh,1.8rem)]"
+          className="display text-center text-[clamp(1.7rem,min(3.1vw,6vh),3.4rem)] leading-[1.16] text-gold-300 drop-shadow-[0_2px_18px_color-mix(in_srgb,var(--color-navy-950)_55%,transparent)] short:text-[clamp(1.2rem,4.4vh,1.8rem)]"
         >
           <span className="text-ivory">{title[0]}</span>
           <br />
@@ -372,7 +372,7 @@ function TogetherChapter({ active }: { active: boolean }) {
   const { line, close, image } = galaxyLife.together;
   return (
     <Chapter active={active} label="The Galaxy life brings it all together">
-      <div data-ch="image" className="absolute inset-0 bg-espresso">
+      <div data-ch="image" className="absolute inset-0 bg-midnight">
         <div className="absolute inset-0 max-lg:portrait:bottom-[40%]">
           {/* Scaled from the right so the tower sits in the left third, clear of the copy. */}
           {/* eslint-disable-next-line @next/next/no-img-element -- full-bleed, animated as one layer */}
@@ -381,13 +381,13 @@ function TogetherChapter({ active }: { active: boolean }) {
             alt={image.alt}
             className="size-full object-cover object-[38%_55%] max-lg:portrait:object-[44%_60%] lg:origin-right lg:scale-[1.32]"
           />
-          <div className="absolute inset-x-0 bottom-0 hidden h-2/5 bg-linear-to-t from-espresso to-transparent max-lg:portrait:block" />
+          <div className="absolute inset-x-0 bottom-0 hidden h-2/5 bg-linear-to-t from-midnight to-transparent max-lg:portrait:block" />
         </div>
         <div className="absolute inset-y-0 right-0 w-3/5 bg-linear-to-l from-ink/55 via-ink/20 to-transparent max-lg:portrait:hidden" />
-        <div className="absolute inset-0 bg-linear-to-t from-espresso/70 via-transparent to-espresso/20" />
+        <div className="absolute inset-0 bg-linear-to-t from-midnight/70 via-transparent to-midnight/20" />
       </div>
       <div className="page flex items-center justify-end pr-[calc(var(--gutter)+1.5rem)] pb-[clamp(4.75rem,11vh,7rem)] max-lg:portrait:items-end max-lg:portrait:justify-center max-lg:portrait:pr-(--gutter) xl:pr-[calc(var(--gutter)+10rem)] short:pb-[4.25rem]">
-        <div className="w-[min(36rem,100%)] text-center text-ivory drop-shadow-[0_2px_16px_rgba(20,10,8,.45)] lg:max-xl:w-[min(30rem,100%)] short:w-[min(30rem,56vw)]">
+        <div className="w-[min(36rem,100%)] text-center text-ivory drop-shadow-[0_2px_16px_color-mix(in_srgb,var(--color-ink)_45%,transparent)] lg:max-xl:w-[min(30rem,100%)] short:w-[min(30rem,56vw)]">
           <TypeArtSvg
             art={theGalaxyLife}
             data-ch="draw"

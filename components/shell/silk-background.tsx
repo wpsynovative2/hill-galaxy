@@ -375,7 +375,7 @@ class WebGLFallback extends Component<{ children: ReactNode }, { failed: boolean
   }
   render() {
     return this.state.failed ? (
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_90%_80%_at_30%_20%,#4e373c,#21161a_75%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_90%_80%_at_30%_20%,var(--color-navy-700),var(--color-navy-950)_75%)]" />
     ) : (
       this.props.children
     );

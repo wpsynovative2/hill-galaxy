@@ -66,7 +66,7 @@ export function AmenitiesScreen() {
       </div>
 
       <div className="grid gap-[clamp(1.25rem,3vw,3rem)] split:min-h-0 split:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] split:grid-rows-[minmax(0,1fr)]">
-        <figure data-reveal="mask" className="relative m-0 aspect-[16/10] overflow-hidden rounded-sm border border-gold-500/25 bg-plum-950 split:aspect-auto split:min-h-0">
+        <figure data-reveal="mask" className="relative m-0 aspect-[16/10] overflow-hidden rounded-sm border border-gold-500/25 bg-navy-950 split:aspect-auto split:min-h-0">
           {amenityList.map((a, i) => (
             <Image
               key={a.id}

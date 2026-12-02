@@ -67,14 +67,14 @@ const FRAGMENT = /* glsl */ `
     return clamp(c, 0.0, 1.0);
   }
 
-  // Night from the evening render: the sky goes to plum dark, the scene
+  // Night from the evening render: the sky goes to midnight navy, the scene
   // dims, warm-lit facades keep a glow as if floodlit.
   vec3 nightOf(vec3 eve, vec2 p) {
     float l = luma(eve);
     float sat = max(eve.r, max(eve.g, eve.b)) - min(eve.r, min(eve.g, eve.b));
     float skyish = smoothstep(0.48, 0.9, p.y) * smoothstep(0.3, 0.7, l) * (1.0 - smoothstep(0.08, 0.28, sat));
-    vec3 c = eve * vec3(0.30, 0.25, 0.33);
-    c = mix(c, mix(vec3(0.16, 0.10, 0.14), vec3(0.05, 0.03, 0.05), smoothstep(0.55, 1.0, p.y)), skyish * 0.9);
+    vec3 c = eve * vec3(0.24, 0.26, 0.38);
+    c = mix(c, mix(vec3(0.09, 0.11, 0.21), vec3(0.02, 0.03, 0.08), smoothstep(0.55, 1.0, p.y)), skyish * 0.9);
     float warm = clamp((eve.r - eve.b) * 2.2, 0.0, 1.0) * smoothstep(0.3, 0.75, l);
     c += eve * vec3(1.05, 0.70, 0.42) * warm * 0.5 * (1.0 - skyish);
     return c;

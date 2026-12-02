@@ -40,7 +40,7 @@ export function LayoutsScreen() {
         <PlanViewer
           key={view.id}
           className="flex-1"
-          frame="bg-[#fbf8ec]"
+          frame="bg-cream-50"
           image={view.image}
           alt={view.alt}
           focus={picked === null ? null : String(picked)}
@@ -61,7 +61,7 @@ export function LayoutsScreen() {
       <aside
         data-tone="dark"
         data-reveal=""
-        className="page-scroll flex flex-col gap-5 rounded-sm bg-plum-900 px-[clamp(1.1rem,1.8vw,1.6rem)] py-[clamp(1.1rem,2.4vh,1.75rem)] text-ivory split:col-start-2 split:row-span-2 split:row-start-1"
+        className="page-scroll flex flex-col gap-5 rounded-sm bg-navy-900 px-[clamp(1.1rem,1.8vw,1.6rem)] py-[clamp(1.1rem,2.4vh,1.75rem)] text-ivory split:col-start-2 split:row-span-2 split:row-start-1"
         onPointerLeave={() => setHover(null)}
       >
         {view.groups.map((g) => (
@@ -77,10 +77,10 @@ export function LayoutsScreen() {
                     onBlur={() => setHover(null)}
                     onClick={() => toggle(it.id)}
                     aria-pressed={picked === it.id}
-                    className={`-mx-2 flex w-[calc(100%+1rem)] items-center gap-4 rounded-[3px] px-2 py-2 text-left text-[0.95rem] transition-colors duration-300 ${picked === it.id ? "bg-gold-500 text-espresso" : hover === it.id ? "bg-plum-800 text-gold-200" : ""}`}
+                    className={`-mx-2 flex w-[calc(100%+1rem)] items-center gap-4 rounded-[3px] px-2 py-2 text-left text-[0.95rem] transition-colors duration-300 ${picked === it.id ? "bg-gold-500 text-midnight" : hover === it.id ? "bg-navy-800 text-gold-200" : ""}`}
                   >
                     <span
-                      className={`num grid size-7 shrink-0 place-items-center rounded-full border text-[0.72rem] transition-colors duration-300 ${picked === it.id ? "border-espresso/60" : hover === it.id ? "border-gold-400 bg-gold-500 text-espresso" : "border-ivory/50"}`}
+                      className={`num grid size-7 shrink-0 place-items-center rounded-full border text-[0.72rem] transition-colors duration-300 ${picked === it.id ? "border-midnight/60" : hover === it.id ? "border-gold-400 bg-gold-500 text-midnight" : "border-ivory/50"}`}
                     >
                       {it.id}
                     </span>

@@ -72,7 +72,7 @@ export function SpecificationsScreen() {
               aria-controls="spec-panel"
               tabIndex={active === i ? 0 : -1}
               onClick={() => setActive(i)}
-              className={`group flex min-h-11 shrink-0 items-center gap-4 text-left transition-colors duration-500 split:border-b split:border-line split:py-1 stack:rounded-full stack:border stack:px-4 ${active === i ? "text-gold-300 stack:border-gold-500 stack:bg-gold-500 stack:text-espresso" : "text-fg/80 hover:text-fg stack:border-line"}`}
+              className={`group flex min-h-11 shrink-0 items-center gap-4 text-left transition-colors duration-500 split:border-b split:border-line split:py-1 stack:rounded-full stack:border stack:px-4 ${active === i ? "text-gold-300 stack:border-gold-500 stack:bg-gold-500 stack:text-midnight" : "text-fg/80 hover:text-fg stack:border-line"}`}
             >
               <span className={`num hidden text-[0.68rem] split:inline ${active === i ? "text-gold-400" : "text-muted"}`}>{pad2(i + 1)}</span>
               <span className="text-[0.74rem] font-medium tracking-[0.18em] uppercase split:transition-transform split:duration-700 split:group-hover:translate-x-1.5">
@@ -85,7 +85,7 @@ export function SpecificationsScreen() {
       </div>
 
       <div id="spec-panel" role="tabpanel" aria-labelledby={`spec-tab-${spec.id}`} className="grid shrink-0 gap-[clamp(1.5rem,3vw,3rem)] md:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)] md:items-center split:min-h-0 split:shrink">
-        <div ref={picture} data-reveal="mask" className="relative mx-auto aspect-[3/4] w-full max-w-[26rem] overflow-hidden rounded-sm border border-gold-500/25 bg-plum-950 md:max-h-[72vh]">
+        <div ref={picture} data-reveal="mask" className="relative mx-auto aspect-[3/4] w-full max-w-[26rem] overflow-hidden rounded-sm border border-gold-500/25 bg-navy-950 md:max-h-[72vh]">
           {/* eslint-disable-next-line @next/next/no-img-element -- crossfades per category */}
           <img key={spec.image} data-spec-image="" src={spec.image} alt={spec.alt} className="absolute inset-0 size-full object-cover" />
           <button type="button" className="btn-icon absolute top-3 right-3" aria-label="View larger" onClick={() => setFull(true)}>

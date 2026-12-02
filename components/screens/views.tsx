@@ -187,9 +187,9 @@ export function ViewsScreen() {
         // eslint-disable-next-line @next/next/no-img-element -- still when WebGL is unavailable
         <img src={`${ROOT}/${light}/still.webp`} alt="" className="absolute inset-0 size-full object-cover" />
       )}
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(18,11,13,.6),transparent_32%,transparent_62%,rgba(18,11,13,.85))]" />
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,color-mix(in_srgb,var(--color-ink)_60%,transparent),transparent_32%,transparent_62%,color-mix(in_srgb,var(--color-ink)_85%,transparent))]" />
       {/* Keeps the words readable over a white sky and bright roofs. */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_140%_40%_at_0%_0%,rgba(18,11,13,.8),rgba(18,11,13,.35)_55%,transparent),radial-gradient(ellipse_140%_35%_at_0%_100%,rgba(18,11,13,.75),transparent)] sm:bg-[radial-gradient(ellipse_55%_55%_at_0%_0%,rgba(18,11,13,.8),rgba(18,11,13,.35)_55%,transparent),radial-gradient(ellipse_45%_45%_at_0%_100%,rgba(18,11,13,.75),transparent)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_140%_40%_at_0%_0%,color-mix(in_srgb,var(--color-ink)_80%,transparent),color-mix(in_srgb,var(--color-ink)_35%,transparent)_55%,transparent),radial-gradient(ellipse_140%_35%_at_0%_100%,color-mix(in_srgb,var(--color-ink)_75%,transparent),transparent)] sm:bg-[radial-gradient(ellipse_55%_55%_at_0%_0%,color-mix(in_srgb,var(--color-ink)_80%,transparent),color-mix(in_srgb,var(--color-ink)_35%,transparent)_55%,transparent),radial-gradient(ellipse_45%_45%_at_0%_100%,color-mix(in_srgb,var(--color-ink)_75%,transparent),transparent)]" />
       <div className="page pointer-events-none flex flex-col">
         <div className="pointer-events-auto max-w-md">
           <PageTitle id="views" title="Views" subtitle="The city from above" />

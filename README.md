@@ -1,6 +1,6 @@
 # Hill Galaxy Phase II: presentation site
 
-A full-screen sales presentation for Hill Galaxy Phase II, Mira Road East (RR Builders). It follows the structure, motion and palette of the reference presentation it was modelled on. Next.js 16 (App Router, Cache Components), TypeScript, Tailwind CSS 4, GSAP, three.js with React Three Fiber, MapLibre and Marzipano.
+A full-screen sales presentation for Hill Galaxy Phase II, Mira Road East (RR Builders). It follows the structure and motion of the reference presentation it was modelled on, in its own palette: Midnight Galaxy (navy, champagne and ivory). The colours live in the `@theme` block of `app/globals.css`, the silk backgrounds in `lib/scene.ts` and the map tints in `components/location`. Next.js 16 (App Router, Cache Components), TypeScript, Tailwind CSS 4, GSAP, three.js with React Three Fiber, MapLibre and Marzipano.
 
 **This is a private showcase.** Some media and the fonts are placeholders taken from the reference; see [PLACEHOLDERS.md](PLACEHOLDERS.md). Replace them before the site goes live. The site asks search engines not to index it.
 

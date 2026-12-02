@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#1b1113",
+  themeColor: "#0a0f20",
   viewportFit: "cover",
   width: "device-width",
   initialScale: 1,
@@ -33,7 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body>
         {/* The presentation is one client-side experience; pages only set the address and title. */}
-        <Suspense fallback={<div className="fixed inset-0 bg-espresso" />}>
+        <Suspense fallback={<div className="fixed inset-0 bg-midnight" />}>
           <Experience />
         </Suspense>
         {children}

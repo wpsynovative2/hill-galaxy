@@ -8,7 +8,7 @@ import { towerLayer } from "./tower-layer";
 
 /*
  * The live map: OpenFreeMap's Positron, recoloured to the site's cream and
- * plum, with the tower's model standing at the site and a pin for each place.
+ * navy, with the tower's model standing at the site and a pin for each place.
  * A chosen place draws its route along the roads (content/routes.ts).
  */
 const STYLE = "https://tiles.openfreemap.org/styles/positron";
@@ -64,11 +64,11 @@ function recolour(map: MapLibre) {
   for (const layer of map.getStyle().layers ?? []) {
     const id = layer.id;
     try {
-      if (layer.type === "background") map.setPaintProperty(id, "background-color", "#f4edd6");
+      if (layer.type === "background") map.setPaintProperty(id, "background-color", "#f3ede1");
       else if (/water/.test(id) && layer.type === "fill") map.setPaintProperty(id, "fill-color", "#c9d5d0");
-      else if (/park|landcover|landuse/.test(id) && layer.type === "fill") map.setPaintProperty(id, "fill-color", "#e6e3c4");
-      else if (/building/.test(id) && layer.type === "fill") map.setPaintProperty(id, "fill-color", "#e8dcbc");
-      else if (layer.type === "symbol") map.setPaintProperty(id, "text-color", "#6b4e54");
+      else if (/park|landcover|landuse/.test(id) && layer.type === "fill") map.setPaintProperty(id, "fill-color", "#e9e1d1");
+      else if (/building/.test(id) && layer.type === "fill") map.setPaintProperty(id, "fill-color", "#ecdfc5");
+      else if (layer.type === "symbol") map.setPaintProperty(id, "text-color", "#3f4e80");
     } catch {
       // Some layers use expressions we leave alone.
     }
@@ -114,7 +114,7 @@ export default function LiveMap({ mode, active, onPick, panelWidth }: Props) {
           "source-layer": "building",
           minzoom: 13,
           paint: {
-            "fill-extrusion-color": "#e3d6b4",
+            "fill-extrusion-color": "#e6d9be",
             "fill-extrusion-height": ["coalesce", ["get", "render_height"], 9],
             "fill-extrusion-base": ["coalesce", ["get", "render_min_height"], 0],
             "fill-extrusion-opacity": 0.75,
@@ -123,8 +123,8 @@ export default function LiveMap({ mode, active, onPick, panelWidth }: Props) {
       // The route goes in before the tower, so it runs out from under the tower's base.
       const round = { "line-cap": "round", "line-join": "round" } as const;
       m.addSource("hg-route", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
-      m.addLayer({ id: "hg-route-halo", type: "line", source: "hg-route", layout: round, paint: { "line-color": "#fbf8ec", "line-width": 7, "line-opacity": 0.8 } });
-      m.addLayer({ id: "hg-route", type: "line", source: "hg-route", layout: round, paint: { "line-color": "#4e373c", "line-width": 3 } });
+      m.addLayer({ id: "hg-route-halo", type: "line", source: "hg-route", layout: round, paint: { "line-color": "#fbf8f2", "line-width": 7, "line-opacity": 0.8 } });
+      m.addLayer({ id: "hg-route", type: "line", source: "hg-route", layout: round, paint: { "line-color": "#2b3762", "line-width": 3 } });
       m.addLayer(
         towerLayer({
           id: "hg-tower",
@@ -142,7 +142,7 @@ export default function LiveMap({ mode, active, onPick, panelWidth }: Props) {
               id: "hg-tower-block",
               type: "fill-extrusion",
               source: "hg-tower-block",
-              paint: { "fill-extrusion-color": "#c49a6c", "fill-extrusion-height": TOWER_HEIGHT, "fill-extrusion-base": 0, "fill-extrusion-opacity": 0.95 },
+              paint: { "fill-extrusion-color": "#bfa277", "fill-extrusion-height": TOWER_HEIGHT, "fill-extrusion-base": 0, "fill-extrusion-opacity": 0.95 },
             });
           },
         }),

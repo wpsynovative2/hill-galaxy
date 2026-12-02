@@ -24,7 +24,7 @@ export function AboutScreen() {
   const { setTone } = useExperience();
 
   useEffect(() => {
-    setScene(gold ? "aboutGold" : "plum");
+    setScene(gold ? "aboutGold" : "navy");
     setTone(gold ? "light" : null);
   }, [gold, setTone]);
   useEffect(() => () => setTone(null), [setTone]);
@@ -89,7 +89,7 @@ export function AboutScreen() {
                 aria-controls="about-panel"
                 tabIndex={on ? 0 : -1}
                 onClick={() => setActive(i)}
-                className={`group relative flex min-h-11 shrink-0 items-center gap-4 text-left transition-colors duration-500 split:items-baseline split:border-b split:border-line split:py-[clamp(0.6rem,1.8vh,1rem)] stack:rounded-full stack:border stack:px-4 ${on ? "stack:border-gold-500 stack:bg-gold-500 stack:text-espresso" : "stack:border-line"}`}
+                className={`group relative flex min-h-11 shrink-0 items-center gap-4 text-left transition-colors duration-500 split:items-baseline split:border-b split:border-line split:py-[clamp(0.6rem,1.8vh,1rem)] stack:rounded-full stack:border stack:px-4 ${on ? "stack:border-gold-500 stack:bg-gold-500 stack:text-midnight" : "stack:border-line"}`}
               >
                 <span className={`num hidden w-6 shrink-0 text-[0.68rem] transition-colors duration-500 split:inline ${on ? "text-accent" : "text-muted"}`}>
                   {pad2(i + 1)}
@@ -144,7 +144,7 @@ function PhotoFrame({
     <figure
       data-reveal="mask"
       data-part-frame=""
-      className={`relative m-0 shrink-0 overflow-hidden rounded-sm border border-gold-500/25 bg-plum-950 ${ratio} split:aspect-auto split:min-h-52 split:flex-1 split:shrink ${className}`}
+      className={`relative m-0 shrink-0 overflow-hidden rounded-sm border border-gold-500/25 bg-navy-950 ${ratio} split:aspect-auto split:min-h-52 split:flex-1 split:shrink ${className}`}
     >
       {/* eslint-disable-next-line @next/next/no-img-element -- responsive srcSet, masked reveal */}
       <img
@@ -224,9 +224,9 @@ function LegacyPanel({ number }: { number: number }) {
 }
 
 const statusStyle: Record<ProjectStatus, { label: string; mark: string; text: string }> = {
-  completed: { label: "Completed", mark: "bg-plum-700", text: "text-plum-900" },
-  ongoing: { label: "Ongoing", mark: "bg-[#5c1f2b]", text: "text-[#5c1f2b] font-medium" },
-  soon: { label: "Coming soon", mark: "border border-plum-700", text: "text-plum-700" },
+  completed: { label: "Completed", mark: "bg-navy-700", text: "text-navy-900" },
+  ongoing: { label: "Ongoing", mark: "bg-sapphire", text: "text-sapphire font-medium" },
+  soon: { label: "Coming soon", mark: "border border-navy-700", text: "text-navy-700" },
 };
 
 function StatusMark({ status }: { status: ProjectStatus }) {
@@ -265,16 +265,16 @@ function ProjectsPanel({ number }: { number: number }) {
                 onClick={() => setRegionId(r.id)}
                 className="group relative flex min-h-11 flex-col justify-end border-b border-line pt-2 pb-2 text-left"
               >
-                <span className={`num text-[clamp(0.62rem,0.7vw,0.74rem)] tracking-[0.16em] transition-colors duration-500 ${on ? "text-[#5c1f2b]" : "text-plum-700"}`}>
+                <span className={`num text-[clamp(0.62rem,0.7vw,0.74rem)] tracking-[0.16em] transition-colors duration-500 ${on ? "text-sapphire" : "text-navy-700"}`}>
                   {pad2(r.localities.length)} <span className="font-sans tracking-[0.2em] uppercase">{r.localities.length === 1 ? "locality" : "localities"}</span>
                 </span>
                 <span
-                  className={`mt-1 font-display text-[clamp(1.05rem,min(1.5vw,3vh),1.55rem)] leading-tight uppercase transition-colors duration-500 ${on ? "text-espresso" : "text-plum-700 group-hover:text-plum-900"}`}
+                  className={`mt-1 font-display text-[clamp(1.05rem,min(1.5vw,3vh),1.55rem)] leading-tight uppercase transition-colors duration-500 ${on ? "text-midnight" : "text-navy-700 group-hover:text-navy-900"}`}
                 >
                   {r.name}
                 </span>
                 <span
-                  className={`absolute inset-x-0 -bottom-px h-[2px] origin-left bg-[#5c1f2b] transition-[scale] duration-500 ease-silk ${on ? "scale-x-100" : "scale-x-0"}`}
+                  className={`absolute inset-x-0 -bottom-px h-[2px] origin-left bg-sapphire transition-[scale] duration-500 ease-silk ${on ? "scale-x-100" : "scale-x-0"}`}
                   aria-hidden="true"
                 />
               </button>
@@ -285,7 +285,7 @@ function ProjectsPanel({ number }: { number: number }) {
           <div className="columns-1 gap-8 @min-[23.5rem]:columns-2 @2xl:columns-3">
             {region.localities.map((l: Locality) => (
               <div key={l.name} data-locality="" className="mb-[clamp(0.9rem,2.2vh,1.4rem)] break-inside-avoid">
-                <h3 className="text-[clamp(0.7rem,0.78vw,0.84rem)] font-medium tracking-[0.18em] text-espresso uppercase">{l.name}</h3>
+                <h3 className="text-[clamp(0.7rem,0.78vw,0.84rem)] font-medium tracking-[0.18em] text-midnight uppercase">{l.name}</h3>
                 <ul className="mt-2 space-y-1 text-[clamp(0.88rem,min(1vw,2vh),1.06rem)] leading-snug">
                   {l.projects.map(([name, status = "completed"]) => (
                     <li key={name} className={`flex gap-2.5 ${statusStyle[status].text}`}>
@@ -296,7 +296,7 @@ function ProjectsPanel({ number }: { number: number }) {
                       </span>
                     </li>
                   ))}
-                  {l.note && <li className="text-plum-700">{l.note}</li>}
+                  {l.note && <li className="text-navy-700">{l.note}</li>}
                   {l.comingSoon && (
                     <li className={`flex gap-2.5 ${statusStyle.soon.text}`}>
                       <StatusMark status="soon" />
@@ -314,7 +314,7 @@ function ProjectsPanel({ number }: { number: number }) {
           data-reveal=""
           data-part=""
           aria-label="Key"
-          className="flex shrink-0 flex-wrap gap-x-6 gap-y-2 border-t border-line pt-3 text-[clamp(0.62rem,0.7vw,0.74rem)] tracking-[0.18em] text-plum-800 uppercase"
+          className="flex shrink-0 flex-wrap gap-x-6 gap-y-2 border-t border-line pt-3 text-[clamp(0.62rem,0.7vw,0.74rem)] tracking-[0.18em] text-navy-800 uppercase"
         >
           {(["soon", "ongoing", "completed"] as const).map((s) => (
             <li key={s} className="flex items-center gap-2.5">
@@ -345,7 +345,7 @@ function ProjectsMap({ regionId, regionName }: { regionId: string; regionName: s
       data-tone="dark"
       data-reveal="fade"
       data-part-frame=""
-      className="relative m-0 min-h-[26rem] overflow-hidden rounded-sm border border-gold-500/25 bg-[radial-gradient(ellipse_80%_70%_at_60%_40%,#5a3f45,#2e1f23_75%)] @xl:min-h-0"
+      className="relative m-0 min-h-[26rem] overflow-hidden rounded-sm border border-gold-500/25 bg-[radial-gradient(ellipse_80%_70%_at_60%_40%,var(--color-navy-700),var(--color-navy-950)_75%)] @xl:min-h-0"
     >
       <div className="absolute inset-[clamp(0.75rem,2.4vh,1.75rem)] [container-type:size]">
         <div
@@ -421,7 +421,7 @@ function LandmarksPanel({ number }: { number: number }) {
             </li>
           ))}
         </ol>
-        <p data-reveal="" data-part="" className="mt-[clamp(0.6rem,1.8vh,1rem)] text-[0.6rem] tracking-[0.2em] text-plum-800 uppercase">
+        <p data-reveal="" data-part="" className="mt-[clamp(0.6rem,1.8vh,1rem)] text-[0.6rem] tracking-[0.2em] text-navy-800 uppercase">
           {landmarks.disclaimer}
         </p>
       </div>

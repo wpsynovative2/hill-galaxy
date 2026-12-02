@@ -53,7 +53,7 @@ export function Gate({ open, resumed, supported, keyboardLocked, onEnter }: Gate
         type="button"
         onClick={onEnter}
         className="group absolute inset-0 flex h-full w-full cursor-pointer flex-col items-center justify-center-safe overflow-y-auto px-6 py-10 text-center text-ivory outline-none"
-        style={{ background: "radial-gradient(ellipse 70% 60% at 50% 48%, rgba(27,17,19,.25), rgba(18,11,13,.82) 62%, rgba(12,7,8,.97))" }}
+        style={{ background: "radial-gradient(ellipse 70% 60% at 50% 48%, color-mix(in srgb, var(--color-midnight) 25%, transparent), color-mix(in srgb, var(--color-ink) 82%, transparent) 62%, color-mix(in srgb, var(--color-ink) 97%, transparent))" }}
         aria-label={resumed ? "Resume the presentation in full screen" : `Enter the ${site.name} presentation in full screen`}
       >
         {resumed && <span className="gate-rise eyebrow mb-8 short:mb-4">Presentation paused</span>}
@@ -63,7 +63,7 @@ export function Gate({ open, resumed, supported, keyboardLocked, onEnter }: Gate
         </span>
         <span className="gate-rule hairline mt-10 w-[min(22rem,70vw)] short:mt-5" />
         <span className="gate-rise mt-10 flex items-center gap-5 short:mt-5">
-          <span className="relative grid size-14 place-items-center rounded-full border border-gold-500/70 transition-colors duration-500 group-hover:bg-gold-500 group-hover:text-espresso group-focus-visible:bg-gold-500 group-focus-visible:text-espresso">
+          <span className="relative grid size-14 place-items-center rounded-full border border-gold-500/70 transition-colors duration-500 group-hover:bg-gold-500 group-hover:text-midnight group-focus-visible:bg-gold-500 group-focus-visible:text-midnight">
             <FullscreenIcon className="size-5 fill-none stroke-current [stroke-width:1.3]" />
           </span>
           <span className="text-left">

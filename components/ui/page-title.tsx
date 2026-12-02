@@ -59,7 +59,7 @@ export function RenderSlot({
     <div
       role="img"
       aria-label={`${label}: image placeholder`}
-      className={`relative grid size-full place-items-center overflow-hidden bg-[radial-gradient(ellipse_at_30%_20%,#4e373c,#21161a_70%)] ${className}`}
+      className={`relative grid size-full place-items-center overflow-hidden bg-[radial-gradient(ellipse_at_30%_20%,var(--color-navy-700),var(--color-navy-950)_70%)] ${className}`}
     >
       <div className="absolute inset-3 border border-gold-500/25" />
       <div className="relative flex flex-col items-center gap-3 text-gold-300/70">

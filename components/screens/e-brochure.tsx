@@ -91,7 +91,7 @@ export function EBrochureScreen() {
         <div className="absolute inset-0 grid place-items-center">
           <div className="relative" style={{ aspectRatio: `${pages[0].width} / ${pages[0].height}`, width: `min(100cqw, calc(100cqh * ${pages[0].width / pages[0].height}))` }}>
             {turn && (
-              <Image src={pages[turn.from]} alt="" fill sizes="(min-width: 64rem) 45vw, 90vw" className="rounded-[2px] object-contain shadow-[0_30px_60px_-30px_rgba(61,42,47,.6)]" />
+              <Image src={pages[turn.from]} alt="" fill sizes="(min-width: 64rem) 45vw, 90vw" className="rounded-[2px] object-contain shadow-[0_30px_60px_-30px_color-mix(in_srgb,var(--color-navy-800)_60%,transparent)]" />
             )}
             <div data-page-in="" className="absolute inset-0">
               <Image
@@ -101,10 +101,10 @@ export function EBrochureScreen() {
                 fill
                 sizes="(min-width: 64rem) 45vw, 90vw"
                 loading={page === 0 ? "eager" : "lazy"}
-                className="rounded-[2px] object-contain shadow-[0_30px_60px_-30px_rgba(61,42,47,.6)]"
+                className="rounded-[2px] object-contain shadow-[0_30px_60px_-30px_color-mix(in_srgb,var(--color-navy-800)_60%,transparent)]"
               />
             </div>
-            <span data-edge="" className="pointer-events-none invisible absolute inset-y-0 w-px bg-gold-300 shadow-[0_0_24px_6px_rgba(223,188,138,.35)]" aria-hidden="true" />
+            <span data-edge="" className="pointer-events-none invisible absolute inset-y-0 w-px bg-gold-300 shadow-[0_0_24px_6px_color-mix(in_srgb,var(--color-gold-300)_35%,transparent)]" aria-hidden="true" />
           </div>
         </div>
       </div>

@@ -33,8 +33,8 @@ export function TowerScreen() {
           label="Rendered 360 degree orbit of Hill Galaxy Phase II in its neighbourhood. Drag, swipe or use the left and right arrow keys to turn it."
         />
       </div>
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(18,11,13,.62),rgba(18,11,13,.12)_34%,transparent_55%,rgba(18,11,13,.25)_78%,rgba(18,11,13,.8))]" />
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_65%_at_0%_0%,rgba(18,11,13,.7),rgba(18,11,13,.25)_55%,transparent)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,color-mix(in_srgb,var(--color-ink)_62%,transparent),color-mix(in_srgb,var(--color-ink)_12%,transparent)_34%,transparent_55%,color-mix(in_srgb,var(--color-ink)_25%,transparent)_78%,color-mix(in_srgb,var(--color-ink)_80%,transparent))]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_65%_at_0%_0%,color-mix(in_srgb,var(--color-ink)_70%,transparent),color-mix(in_srgb,var(--color-ink)_25%,transparent)_55%,transparent)]" />
       <div className="page pointer-events-none flex flex-col">
         <div className="pointer-events-auto max-w-md">
           <PageTitle id="tower" title="The Tower" />

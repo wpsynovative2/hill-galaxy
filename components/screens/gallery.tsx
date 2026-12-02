@@ -75,7 +75,7 @@ export function GalleryScreen() {
             <figure
               key={item.src.src}
               aria-hidden={offset !== 0}
-              className={`absolute top-1/2 left-1/2 m-0 aspect-16/10 w-[min(64cqw,calc(100cqh*1.45))] overflow-hidden rounded-sm border border-gold-500/30 bg-plum-950 shadow-[0_30px_70px_-35px_rgba(0,0,0,.7)] transition-[transform,opacity,filter] duration-900 ease-silk max-md:w-[min(94cqw,calc(100cqh*1.45))] ${at === "center" ? "z-10" : "z-0"} ${at === "left" || at === "right" ? "max-md:opacity-0!" : ""}`}
+              className={`absolute top-1/2 left-1/2 m-0 aspect-16/10 w-[min(64cqw,calc(100cqh*1.45))] overflow-hidden rounded-sm border border-gold-500/30 bg-navy-950 shadow-[0_30px_70px_-35px_rgba(0,0,0,.7)] transition-[transform,opacity,filter] duration-900 ease-silk max-md:w-[min(94cqw,calc(100cqh*1.45))] ${at === "center" ? "z-10" : "z-0"} ${at === "left" || at === "right" ? "max-md:opacity-0!" : ""}`}
               style={{ transform: place[at], opacity: at === "back" ? 0 : at === "center" ? 1 : 0.35, filter: at === "center" ? "none" : "saturate(.7) brightness(.75)" }}
             >
               {near && <Image src={item.src} alt={item.alt} fill sizes="(max-width: 767px) 94vw, 64vw" className="object-cover select-none" draggable={false} />}

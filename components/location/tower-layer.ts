@@ -54,8 +54,8 @@ export function towerLayer({ id, lngLat, facing, height, onTop, onError }: Optio
   let removed = false;
   let shadowsDue = false;
 
-  scene.add(new THREE.HemisphereLight("#fffaf0", "#d8c5a3", 2.1));
-  const sun = new THREE.DirectionalLight("#fff4e2", 2.0);
+  scene.add(new THREE.HemisphereLight("#fdfbf5", "#d8caad", 2.1));
+  const sun = new THREE.DirectionalLight("#faf6eb", 2.0);
   const heading = THREE.MathUtils.degToRad(SUN.heading);
   const altitude = THREE.MathUtils.degToRad(SUN.altitude);
   sun.position.set(Math.sin(heading) * Math.cos(altitude), Math.sin(altitude), -Math.cos(heading) * Math.cos(altitude)).multiplyScalar(220);
@@ -67,7 +67,7 @@ export function towerLayer({ id, lngLat, facing, height, onTop, onError }: Optio
   Object.assign(sun.shadow.camera, { left: -70, right: 70, top: 90, bottom: -70, near: 20, far: 420 });
   scene.add(sun, sun.target);
 
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(360, 360), new THREE.ShadowMaterial({ color: "#4e373c", opacity: 0.22, depthWrite: false }));
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(360, 360), new THREE.ShadowMaterial({ color: "#2b3762", opacity: 0.22, depthWrite: false }));
   ground.rotation.x = -Math.PI / 2;
   ground.position.y = 0.15;
   ground.receiveShadow = true;
