@@ -11,11 +11,13 @@ type GateProps = {
   resumed: boolean;
   supported: boolean;
   keyboardLocked: boolean;
+  /** The disclaimer is up: show only the backdrop, and play the intro once it is accepted. */
+  held?: boolean;
   onEnter: () => void;
 };
 
 /** The presentation runs in full screen; this asks for it, and returns whenever it is left. */
-export function Gate({ open, resumed, supported, keyboardLocked, onEnter }: GateProps) {
+export function Gate({ open, resumed, supported, keyboardLocked, held = false, onEnter }: GateProps) {
   const root = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
 
@@ -25,6 +27,10 @@ export function Gate({ open, resumed, supported, keyboardLocked, onEnter }: Gate
     const ctx = gsap.context(() => {
       if (open) {
         gsap.set(root.current, { autoAlpha: 1 });
+        if (held) {
+          gsap.set([".gate-rise", ".gate-rule"], { autoAlpha: 0 });
+          return;
+        }
         if (!still) {
           gsap
             .timeline({ defaults: { ease: "expo.out" } })
@@ -37,7 +43,7 @@ export function Gate({ open, resumed, supported, keyboardLocked, onEnter }: Gate
       }
     }, root);
     return () => ctx.revert();
-  }, [open]);
+  }, [open, held]);
 
   const canHoldEscape = useCanLockEscape();
   const note = !supported
@@ -47,7 +53,7 @@ export function Gate({ open, resumed, supported, keyboardLocked, onEnter }: Gate
       : "This presentation is viewed in full screen only. Leaving full screen pauses it.";
 
   return (
-    <div ref={root} className="fixed inset-0 z-[100]" aria-hidden={!open} inert={!open}>
+    <div ref={root} className="fixed inset-0 z-[100]" aria-hidden={!open || held} inert={!open || held}>
       <button
         ref={button}
         type="button"

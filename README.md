@@ -13,6 +13,7 @@ npm run build    # every page prerenders as static HTML
 ## How it works
 
 - **The shell:** one persistent client experience, `components/shell/experience.tsx`, rendered by `app/layout.tsx`. It holds:
+  - the demo disclaimer, shown above the gate on every fresh load
   - the full-screen gate
   - the WebGL silk background
   - the header and menu

@@ -8,6 +8,7 @@ import { ExperienceContext, locationKey, markInstant, useMediaQuery, type Experi
 import { sceneState, setScene, type SceneName } from "@/lib/scene";
 import { useFullscreen } from "@/lib/use-fullscreen";
 import { renderScreen } from "@/components/screens/registry";
+import { Disclaimer } from "./disclaimer";
 import { Gate } from "./gate";
 import { RouteStage } from "./route-stage";
 import { SiteHeader } from "./site-header";
@@ -31,6 +32,9 @@ export default function Experience() {
   // Once in, a return to the gate reads "Tap to resume".
   const [resumed, setResumed] = useState(false);
   if (!gated && !resumed) setResumed(true);
+
+  // Every fresh load opens on the disclaimer, above the gate.
+  const [disclaimerOpen, setDisclaimerOpen] = useState(true);
 
   const [menuState, setMenuOpen] = useState(false);
   const menuOpen = menuState && !gated;
@@ -113,7 +117,15 @@ export default function Experience() {
         </div>
         <div className="grain" aria-hidden="true" />
         <Credit tone={gated || menuOpen ? "dark" : tone || route.tone || "dark"} />
-        <Gate open={gated} resumed={resumed} supported={fullscreen.supported} keyboardLocked={fullscreen.keyboardLocked} onEnter={enter} />
+        <Gate
+          open={gated}
+          resumed={resumed}
+          supported={fullscreen.supported}
+          keyboardLocked={fullscreen.keyboardLocked}
+          held={disclaimerOpen}
+          onEnter={enter}
+        />
+        {disclaimerOpen && <Disclaimer onAccept={() => setDisclaimerOpen(false)} />}
       </main>
     </ExperienceContext>
   );
